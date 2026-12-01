@@ -1,0 +1,30 @@
+{
+ "info": {
+  "tk_hebrew_fix": "0.3.0",
+  "mode": "embed",
+  "tk_version": "8.6",
+  "platform": "Windows",
+  "native_bidi": false,
+  "tk_shows_hebrew": false,
+  "text_is_logical": true,
+  "tk_library_env": null,
+  "frozen": false
+ },
+ "checks": {
+  "copy_returns_original": true,
+  "line_not_split": true,
+  "line_not_split_after_clear": true,
+  "entry_get": true
+ },
+ "copied": "זריחה: 04:54:11\nמיקום ה-SNP (ברצף) 12:30",
+ "line2_pieces": [
+  "‫",
+  "מיקום ה-SNP (ברצף) 12:30‬"
+ ],
+ "entry": "שלום 12:30 world (בדיקה)",
+ "center_tags": [
+  "sel",
+  "c"
+ ],
+ "ok": true
+}
