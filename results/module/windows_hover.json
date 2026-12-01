@@ -1,0 +1,46 @@
+{
+ "info": {
+  "tk_hebrew_fix": "0.5.1",
+  "mode": "embed",
+  "tk_version": "8.6",
+  "platform": "Windows",
+  "native_bidi": false,
+  "tk_shows_hebrew": false,
+  "text_is_logical": true,
+  "tk_library_env": null,
+  "frozen": false
+ },
+ "steps": [
+  {
+   "step": "hover near right edge",
+   "current": "1.0",
+   "split_lines": []
+  },
+  {
+   "step": "leave to the scrollbar",
+   "current": "1.0",
+   "split_lines": []
+  },
+  {
+   "step": "scroll from python",
+   "current": "3.0",
+   "split_lines": []
+  },
+  {
+   "step": "scroll from the scrollbar (Tcl)",
+   "current": "5.0",
+   "split_lines": []
+  },
+  {
+   "step": "hover in the middle",
+   "current": "7.0",
+   "split_lines": []
+  },
+  {
+   "step": "mouse wheel",
+   "current": "9.0",
+   "split_lines": []
+  }
+ ],
+ "ok": true
+}
