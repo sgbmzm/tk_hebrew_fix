@@ -7,6 +7,7 @@ on:
     paths:
       - "tk_hebrew_fix.py"
       - "tests/module_test.py"
+      - "tests/messagebox_test.py"
       - ".github/workflows/test.yml"
   workflow_dispatch:
 
@@ -49,6 +50,9 @@ jobs:
           pip install -q pillow
           mkdir -p results/module
           python tests/module_test.py results/module/windows_tk86.png
+      - name: Message boxes
+        shell: bash
+        run: python tests/messagebox_test.py results/module/messagebox
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -67,7 +71,7 @@ jobs:
       - name: Commit results
         run: |
           mkdir -p results/module
-          cp dl/module-*/* results/module/ 2>/dev/null || true
+          cp -r dl/module-*/* results/module/ 2>/dev/null || true
           git config user.name "build-bot"
           git config user.email "actions@github.com"
           git add -f results/module
