@@ -71,7 +71,7 @@ _frozen_tk_library()
 
 import tkinter  # noqa: E402
 
-__version__ = "0.3.1"
+__version__ = "0.3.2"
 
 RLE, PDF, RLM, LRM = "‫", "‬", "‏", "‎"
 _CONTROLS = re.compile("[‎‏‪-‮⁦-⁩]")
@@ -273,7 +273,25 @@ def prepare_dialog(text):
         return "\n".join(RLE + x + PDF if has_hebrew(x) else x for x in text.split("\n"))
     if _SYSTEM == "Darwin":
         return text
+    if MODE == "visual":
+        # Tk שובר בעצמו שורות ארוכות בהודעה (ברוחב 3 אינץ'), ואז סדר השורות מתהפך.
+        # לכן שוברים כאן מראש לשורות קצרות מהרוחב הזה, ורק אז מסדרים.
+        text = "\n".join(_wrap_for_tk_dialog(text))
     return prepare(text)
+
+
+def _wrap_for_tk_dialog(text):
+    try:
+        import tkinter.font as tkfont
+        root = tkinter._default_root
+        font = tkfont.nametofont("TkCaptionFont")      # הגופן של ההודעה ב-tk_messageBox בלינוקס
+        width = int(root.winfo_fpixels("3i")) - 12      # רוחב השבירה של tk_messageBox בלינוקס
+    except Exception:
+        return text.split("\n")
+    out = []
+    for para in text.split("\n"):
+        out.extend(wrap_lines(para, font, width) if para else [""])
+    return out
 
 
 def clean(text):
