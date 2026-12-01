@@ -92,7 +92,10 @@ def shoot_and_close(name, titles, button_id):
                      "layout_rtl": bool(ex & 0x400000), "rtl_reading": bool(ex & 0x2000),
                      "right": bool(ex & 0x1000)}
         log(f"{name}: shot {res[name]}")
-        user32.PostMessageW(ctypes.c_void_p(hwnd), 0x0111, button_id, 0)   # WM_COMMAND
+        if button_id == 1:      # הודעה עם כפתור "אישור" בלבד נסגרת ב-WM_CLOSE
+            user32.PostMessageW(ctypes.c_void_p(hwnd), 0x0010, 0, 0)
+        else:
+            user32.PostMessageW(ctypes.c_void_p(hwnd), 0x0111, button_id, 0)   # WM_COMMAND
         log(f"{name}: posted")
     threading.Thread(target=run, daemon=True).start()
 

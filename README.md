@@ -40,6 +40,8 @@ e = tk.Entry(root, justify="right")
 htk.fix_entry(e)                                            # הקלדה מעורבת בווינדוס
 e.pack()
 value = htk.entry_get(e)                                    # הערך שהוקלד, בלי תווים בלתי נראים
+if htk.askyesno("שאלה", "לשמור את הקובץ?"):                  # הודעה מימין לשמאל (טקסט מקורי)
+    ...
 ```
 
 ## ‏הפונקציות
@@ -48,7 +50,8 @@ value = htk.entry_get(e)                                    # הערך שהוק�
 |---|---|
 | `prepare(text)` | ‏מכינה טקסט להצגה. במקום ה-reverse הישן (אפשר לקרוא לה גם `reverse`). לקרוא פעם אחת לכל טקסט |
 | `prepare_title(text)` | ‏לכותרת חלון, שאותה מציירת מערכת ההפעלה ולא Tk |
-| `prepare_dialog(text)` | ‏לטקסט של הודעות (messagebox) וחלונות בחירת קובץ. בווינדוס מערכת ההפעלה מציירת אותם, ובלינוקס Tk |
+| `showinfo`, `showwarning`, `showerror`, `askyesno`, `askokcancel`, `askyesnocancel`, `askquestion`, `askretrycancel` | ‏הודעות, במקום `tkinter.messagebox`, עם אותם פרמטרים. מקבלות את **הטקסט המקורי** (בלי `prepare`). בווינדוס, כשיש עברית, החלון כולו מימין לשמאל: טקסט מיושר לימין, שבירת שורות נכונה, סמל וכפתורים בצד המתאים. `tkinter.messagebox` הרגיל מיישר עברית לשמאל |
+| `prepare_dialog(text)` | ‏לטקסט של חלונות בחירת קובץ (filedialog), ולהודעות אם משתמשים ב-`tkinter.messagebox` ישירות |
 | `text_insert(widget, index, text, *tags)` | ‏במקום `insert` בחלון טקסט. זוכרת את הטקסט המקורי בשביל ההעתקה |
 | `fix_text_widget(widget)` | ‏בחירה בעכבר של שורות שלמות (בלי "קפיצה"), והעתקה שמחזירה את הטקסט המקורי |
 | `fix_entry(entry)` | ‏שדה הקלדה: בווינדוס מוסיפה תו בלתי נראה כך שהקלדה מעורבת מוצגת נכון |
