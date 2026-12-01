@@ -9,6 +9,7 @@ on:
       - "tests/module_test.py"
       - "tests/compat_test.py"
       - "tests/hover_test.py"
+      - "tests/long_line_test.py"
       - "tests/api_*.json"
       - "tests/messagebox_test.py"
       - ".github/workflows/test.yml"
@@ -60,6 +61,7 @@ jobs:
           mkdir -p results/module
           python tests/module_test.py results/module/windows_tk86.png
           python tests/hover_test.py results/module/windows_hover.png
+          python tests/long_line_test.py results/module/windows_long_line.png
       - name: Message boxes
         timeout-minutes: 3
         shell: bash

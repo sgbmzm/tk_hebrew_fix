@@ -78,7 +78,7 @@ _frozen_tk_library()
 
 import tkinter  # noqa: E402
 
-__version__ = "0.5.1"
+__version__ = "0.5.2"
 
 RLE, PDF, RLM, LRM = "‫", "‬", "‏", "‎"
 _CONTROLS = re.compile("[‎‏‪-‮⁦-⁩]")
@@ -372,15 +372,30 @@ def clean(text):
     return _CONTROLS.sub("", text) if isinstance(text, str) else text
 
 
+# Tk 8.6 בווינדוס מצייר טקסט בחלקים של עד 200 בתים (UTF-8) בכל פעם (MultiFontTextOut ב-tkWinFont.c),
+# וכל חלק מסודר לבד. אות עברית היא 2 בתים, ולכן שורה עברית של כ-100 תווים ומעלה נחתכת ו"קופצת" -
+# גם בלי עכבר. שורה שמוצגת (אחרי prepare) צריכה להיות עד DRAW_LIMIT_BYTES בתים. None: אין מגבלה.
+DRAW_LIMIT_BYTES = 200 if MODE == "embed" else None
+
+
+def line_fits(line):
+    """האם שורה (טקסט רגיל, בסדר הכתיבה) תצויר בבת אחת. בווינדוס עם Tk 8.6: עד 200 בתים אחרי prepare.
+    בשאר המצבים תמיד True."""
+    if DRAW_LIMIT_BYTES is None or not has_hebrew(line):
+        return True
+    return len(_prepare_line(line).encode("utf-8")) <= DRAW_LIMIT_BYTES
+
+
 def wrap_lines(text, font, width_px):
     """שובר טקסט (בסדר הכתיבה) לשורות לפי רוחב בפיקסלים, במילים שלמות.
-    במצב visual: לשבור כך ולהציג עם wrap="none", כי שבירה של Tk עצמו מהפכת את סדר השורות."""
+    במצב visual: לשבור כך ולהציג עם wrap="none", כי שבירה של Tk עצמו מהפכת את סדר השורות.
+    בווינדוס (embed) שורה נשברת גם כשהיא ארוכה מדי לציור בבת אחת (DRAW_LIMIT_BYTES), גם אם היא צרה מספיק."""
     lines = []
     for para in text.split("\n"):
         cur = ""
         for word in para.split(" "):
             test = (cur + " " + word) if cur else word
-            if cur and font.measure(test) > width_px:
+            if cur and (font.measure(test) > width_px or not line_fits(test)):
                 lines.append(cur)
                 cur = word
             else:
