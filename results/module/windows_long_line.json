@@ -1,0 +1,32 @@
+{
+ "info": {
+  "tk_hebrew_fix": "0.5.2",
+  "mode": "embed",
+  "tk_version": "8.6",
+  "platform": "Windows",
+  "native_bidi": false,
+  "tk_shows_hebrew": false,
+  "text_is_logical": true,
+  "tk_library_env": null,
+  "frozen": false
+ },
+ "limit": 200,
+ "lines": [
+  {
+   "bytes": 207,
+   "fits": false,
+   "wrapped_bytes": [
+    193,
+    22
+   ]
+  },
+  {
+   "bytes": 222,
+   "fits": false,
+   "wrapped_bytes": [
+    192,
+    38
+   ]
+  }
+ ]
+}
