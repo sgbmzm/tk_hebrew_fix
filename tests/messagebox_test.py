@@ -32,15 +32,30 @@ class RECT(ctypes.Structure):
     _fields_ = [("l", ctypes.c_long), ("t", ctypes.c_long), ("r", ctypes.c_long), ("b", ctypes.c_long)]
 
 
+def find_dialog():
+    """חלון הודעה (#32770) גלוי של התהליך הזה."""
+    found = []
+    pid = os.getpid()
+    proto = ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p)
+
+    def cb(hwnd, _):
+        p = ctypes.c_ulong()
+        user32.GetWindowThreadProcessId(ctypes.c_void_p(hwnd), ctypes.byref(p))
+        cls = ctypes.create_unicode_buffer(64)
+        user32.GetClassNameW(ctypes.c_void_p(hwnd), cls, 64)
+        if p.value == pid and cls.value == "#32770" and user32.IsWindowVisible(ctypes.c_void_p(hwnd)):
+            found.append(hwnd)
+        return True
+    user32.EnumWindows(proto(cb), 0)
+    return found[0] if found else None
+
+
 def shoot_and_close(name, titles, button_id):
     """בתהליכון: מחכה שהחלון יופיע, מצלם, שומר סגנונות ולוחץ על כפתור (WM_COMMAND)."""
     def run():
         hwnd = None
         for _ in range(100):
-            for t in titles:
-                hwnd = user32.FindWindowW("#32770", t)
-                if hwnd:
-                    break
+            hwnd = find_dialog()
             if hwnd:
                 break
             time.sleep(0.1)
@@ -51,8 +66,10 @@ def shoot_and_close(name, titles, button_id):
         r = RECT()
         user32.GetWindowRect(ctypes.c_void_p(hwnd), ctypes.byref(r))
         ImageGrab.grab((r.l, r.t, r.r, r.b)).save(os.path.join(out_dir, name + ".png"))
+        buf = ctypes.create_unicode_buffer(256)
+        user32.GetWindowTextW(ctypes.c_void_p(hwnd), buf, 256)
         ex = user32.GetWindowLongW(ctypes.c_void_p(hwnd), -20)
-        res[name] = {"found": True, "exstyle": hex(ex & 0xFFFFFFFF),
+        res[name] = {"found": True, "title": buf.value, "exstyle": hex(ex & 0xFFFFFFFF),
                      "layout_rtl": bool(ex & 0x400000), "rtl_reading": bool(ex & 0x2000),
                      "right": bool(ex & 0x1000)}
         user32.PostMessageW(ctypes.c_void_p(hwnd), 0x0111, button_id, 0)   # WM_COMMAND
