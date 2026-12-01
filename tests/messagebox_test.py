@@ -25,7 +25,25 @@ user32 = ctypes.windll.user32
 user32.FindWindowW.restype = ctypes.c_void_p
 out_dir = sys.argv[1]
 os.makedirs(out_dir, exist_ok=True)
-res = {"info": htk.info()}
+res = {"info": htk.info(), "log": []}
+
+
+def log(msg):
+    res["log"].append(f"{time.time() - T0:.1f} {msg}")
+    with open(os.path.join(out_dir, "messagebox.json"), "w", encoding="utf-8") as f:
+        json.dump(res, f, ensure_ascii=True, indent=1)
+
+
+T0 = time.time()
+
+
+def watchdog():
+    time.sleep(90)
+    log("WATCHDOG: timeout")
+    os._exit(2)
+
+
+threading.Thread(target=watchdog, daemon=True).start()
 
 
 class RECT(ctypes.Structure):
@@ -59,6 +77,7 @@ def shoot_and_close(name, titles, button_id):
             if hwnd:
                 break
             time.sleep(0.1)
+        log(f"{name}: hwnd={hwnd}")
         if not hwnd:
             res[name] = {"found": False}
             return
@@ -72,7 +91,9 @@ def shoot_and_close(name, titles, button_id):
         res[name] = {"found": True, "title": buf.value, "exstyle": hex(ex & 0xFFFFFFFF),
                      "layout_rtl": bool(ex & 0x400000), "rtl_reading": bool(ex & 0x2000),
                      "right": bool(ex & 0x1000)}
+        log(f"{name}: shot {res[name]}")
         user32.PostMessageW(ctypes.c_void_p(hwnd), 0x0111, button_id, 0)   # WM_COMMAND
+        log(f"{name}: posted")
     threading.Thread(target=run, daemon=True).start()
 
 
@@ -81,6 +102,7 @@ def main():
     root.geometry("500x200+100+100")
     tk.Label(root, text=htk.prepare("חלון ראשי"), font=("Arial", 16)).pack(expand=True)
     root.update()
+    log("root up")
 
     shoot_and_close("old_askyesno", [htk.prepare_title(TITLE), TITLE], 7)          # IDNO
     res["old_askyesno_result"] = messagebox.askyesno(htk.prepare_title(TITLE), htk.prepare_dialog(MSG),

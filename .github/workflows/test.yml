@@ -51,6 +51,7 @@ jobs:
           mkdir -p results/module
           python tests/module_test.py results/module/windows_tk86.png
       - name: Message boxes
+        timeout-minutes: 3
         shell: bash
         run: python tests/messagebox_test.py results/module/messagebox
       - uses: actions/upload-artifact@v4
