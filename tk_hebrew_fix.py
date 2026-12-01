@@ -9,6 +9,7 @@ tk_hebrew_fix - עברית תקינה בתוכנות tkinter, בכל מערכת.
 
     tk.Label(root, text=htk.prepare("זריחה: 04:54:11"))       # כל טקסט ש-Tk מצייר
     root.title(htk.prepare_title("כוכבים וזמנים"))              # כותרת חלון (מערכת ההפעלה מציירת)
+    messagebox.showinfo(htk.prepare_dialog("נשמר"), htk.prepare_dialog("הקובץ נשמר"))   # הודעות
     htk.text_insert(text_widget, "end", "שורה\\nשורה")          # במקום text_widget.insert
     htk.fix_text_widget(text_widget)                            # חלון טקסט: בחירה והעתקה בלי "קפיצה"
     htk.fix_entry(entry); value = htk.entry_get(entry)          # שדה הקלדה
@@ -70,7 +71,7 @@ _frozen_tk_library()
 
 import tkinter  # noqa: E402
 
-__version__ = "0.3.0"
+__version__ = "0.3.1"
 
 RLE, PDF, RLM, LRM = "‫", "‬", "‏", "‎"
 _CONTROLS = re.compile("[‎‏‪-‮⁦-⁩]")
@@ -261,6 +262,18 @@ def prepare_title(text):
     if _SYSTEM != "Windows" or not isinstance(text, str) or not has_hebrew(text):
         return text
     return RLE + text + PDF
+
+
+def prepare_dialog(text):
+    """לטקסט של הודעות (messagebox) וחלונות בחירת קובץ (filedialog).
+    בווינדוס ובמק מערכת ההפעלה מציירת אותם, ובלינוקס Tk מצייר אותם, ולכן הטיפול שונה."""
+    if not isinstance(text, str) or not has_hebrew(text):
+        return text
+    if _SYSTEM == "Windows":
+        return "\n".join(RLE + x + PDF if has_hebrew(x) else x for x in text.split("\n"))
+    if _SYSTEM == "Darwin":
+        return text
+    return prepare(text)
 
 
 def clean(text):
