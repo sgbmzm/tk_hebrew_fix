@@ -1,0 +1,64 @@
+{
+ "info": {
+  "tk_hebrew_fix": "0.4.0",
+  "mode": "embed",
+  "tk_version": "8.6",
+  "platform": "Windows",
+  "native_bidi": false,
+  "tk_shows_hebrew": false,
+  "text_is_logical": true,
+  "tk_library_env": null,
+  "frozen": false
+ },
+ "log": [
+  "0.1 root up",
+  "0.2 old_askyesno: hwnd=197142",
+  "1.0 old_askyesno: shot {'found': True, 'title': '\\u202b\u05e4\u05e8\u05de\u05d8\u05e8\u05d9\u05dd \u05de\u05ea\u05e7\u05d3\u05de\u05d9\u05dd\\u202c', 'exstyle': '0x10101', 'layout_rtl': False, 'rtl_reading': False, 'right': False}",
+  "1.0 old_askyesno: posted",
+  "1.2 new_askyesno: hwnd=262678",
+  "2.1 new_askyesno: shot {'found': True, 'title': '\u05e4\u05e8\u05de\u05d8\u05e8\u05d9\u05dd \u05de\u05ea\u05e7\u05d3\u05de\u05d9\u05dd', 'exstyle': '0x410101', 'layout_rtl': True, 'rtl_reading': False, 'right': False}",
+  "2.1 new_askyesno: posted",
+  "2.4 new_askyesno_yes: hwnd=983494",
+  "3.2 new_askyesno_yes: shot {'found': True, 'title': '\u05e4\u05e8\u05de\u05d8\u05e8\u05d9\u05dd \u05de\u05ea\u05e7\u05d3\u05de\u05d9\u05dd', 'exstyle': '0x410101', 'layout_rtl': True, 'rtl_reading': False, 'right': False}",
+  "3.2 new_askyesno_yes: posted",
+  "3.5 new_showinfo: hwnd=262708",
+  "4.4 new_showinfo: shot {'found': True, 'title': '\u05e0\u05e9\u05de\u05e8', 'exstyle': '0x410101', 'layout_rtl': True, 'rtl_reading': False, 'right': False}",
+  "4.4 new_showinfo: posted",
+  "90.0 WATCHDOG: timeout"
+ ],
+ "old_askyesno": {
+  "found": true,
+  "title": "\u202b\u05e4\u05e8\u05de\u05d8\u05e8\u05d9\u05dd \u05de\u05ea\u05e7\u05d3\u05de\u05d9\u05dd\u202c",
+  "exstyle": "0x10101",
+  "layout_rtl": false,
+  "rtl_reading": false,
+  "right": false
+ },
+ "old_askyesno_result": false,
+ "new_askyesno": {
+  "found": true,
+  "title": "\u05e4\u05e8\u05de\u05d8\u05e8\u05d9\u05dd \u05de\u05ea\u05e7\u05d3\u05de\u05d9\u05dd",
+  "exstyle": "0x410101",
+  "layout_rtl": true,
+  "rtl_reading": false,
+  "right": false
+ },
+ "new_askyesno_result": false,
+ "new_askyesno_yes": {
+  "found": true,
+  "title": "\u05e4\u05e8\u05de\u05d8\u05e8\u05d9\u05dd \u05de\u05ea\u05e7\u05d3\u05de\u05d9\u05dd",
+  "exstyle": "0x410101",
+  "layout_rtl": true,
+  "rtl_reading": false,
+  "right": false
+ },
+ "new_askyesno_yes_result": true,
+ "new_showinfo": {
+  "found": true,
+  "title": "\u05e0\u05e9\u05de\u05e8",
+  "exstyle": "0x410101",
+  "layout_rtl": true,
+  "rtl_reading": false,
+  "right": false
+ }
+}
