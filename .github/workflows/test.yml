@@ -8,6 +8,7 @@ on:
       - "tk_hebrew_fix.py"
       - "tests/module_test.py"
       - "tests/compat_test.py"
+      - "tests/hover_test.py"
       - "tests/api_*.json"
       - "tests/messagebox_test.py"
       - ".github/workflows/test.yml"
@@ -34,6 +35,8 @@ jobs:
         run: |
           mkdir -p results/module
           xvfb-run -a -s "-screen 0 900x700x24" python3 tests/module_test.py results/module/linux_tk86.png
+          # הלוגיקה של ווינדוס (סימנים בתחילת שורה), נבדקת גם כאן במצב embed
+          TK_HEBREW_FIX_MODE=embed xvfb-run -a -s "-screen 0 900x700x24" python3 tests/hover_test.py results/module/linux_hover_embed.png
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -56,6 +59,7 @@ jobs:
           pip install -q pillow
           mkdir -p results/module
           python tests/module_test.py results/module/windows_tk86.png
+          python tests/hover_test.py results/module/windows_hover.png
       - name: Message boxes
         timeout-minutes: 3
         shell: bash

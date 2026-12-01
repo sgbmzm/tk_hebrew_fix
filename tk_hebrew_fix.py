@@ -78,7 +78,7 @@ _frozen_tk_library()
 
 import tkinter  # noqa: E402
 
-__version__ = "0.5.0"
+__version__ = "0.5.1"
 
 RLE, PDF, RLM, LRM = "‫", "‬", "‏", "‎"
 _CONTROLS = re.compile("[‎‏‪-‮⁦-⁩]")
@@ -451,11 +451,79 @@ def _selected_lines(widget):
         return None
 
 
+_REDRAW_COMMANDS = {"insert", "delete", "replace", "yview", "xview", "see", "tag", "configure", "config",
+                    "window", "image", "edit"}
+
+
+def _keep_lines_whole(widget):
+    """ווינדוס עם Tk 8.6: Tk מצייר כל חלק של שורה לבד, ושורה עברית שנחתכה "קופצת".
+    מה שחותך שורה: סימן (mark) באמצע השורה - בעיקר "current", ש-Tk מזיז לבד אל המקום שמתחת לעכבר,
+    גם כשהעכבר רק עובר מעל הטקסט או יוצא ממנו (למשל אל פס הגלילה שמימין, ואז החיתוך בסוף השורה),
+    וגם אחרי כל גלילה. וגם "insert" ובחירה (sel) של חלק משורה, למשל מהמקלדת.
+    כאן כל אלה מוחזרים מיד לתחילת השורה (או לשורות שלמות), לפני ש-Tk מצייר שוב.
+    כשסימן זז, Tk מאחד מחדש את חלקי השורה בעצמו."""
+    pending = [False]
+
+    def park(*_):
+        pending[0] = False
+        try:
+            if not widget.winfo_exists():
+                return
+            for mark in ("current", "insert"):
+                line, col = widget.index(mark).split(".")
+                if col != "0":
+                    widget.mark_set(mark, f"{line}.0")
+            try:
+                a, b = widget.index("sel.first"), widget.index("sel.last")
+            except tkinter.TclError:
+                return
+            a2 = a.split(".")[0] + ".0"
+            b2 = widget.index(f"{b} lineend") if b.split(".")[1] != "0" else b
+            if (a, b) != (a2, b2):
+                widget.tag_add("sel", a2, b2)
+        except tkinter.TclError:
+            pass
+
+    def later(e=None):
+        park()
+        if not pending[0]:
+            pending[0] = True
+            widget.after_idle(park)
+
+    for seq in ("<Motion>", "<Enter>", "<Leave>", "<ButtonRelease-1>", "<MouseWheel>", "<Button-4>",
+                "<Button-5>", "<KeyPress>", "<KeyRelease>", "<Configure>", "<Map>"):
+        widget.bind(seq, later, add="+")
+
+    # אחרי ציור מחדש (גלילה, גם מפס הגלילה, שינוי תוכן וכו') Tk מזיז את "current" שוב, בלי שום אירוע.
+    # לכן הפקודה של החלון עוטפת (ב-Tcl) את הפקודה המקורית: כל פקודה שגורמת לציור מחדש מוסיפה בסופה
+    # החזרה של הסימנים לתחילת השורה. התוצאה והשגיאות של הפקודה עוברות כמו שהן.
+    if getattr(widget, "_htk_proxy", False):
+        return
+    name = str(widget)
+    orig = name + "_htk_orig"
+    park_cmd = widget.register(park)
+    proc = "::htk_proxy" + park_cmd
+    widget.tk.eval(
+        "proc %s {args} {\n"
+        "    set code [catch {uplevel 1 [linsert $args 0 %s]} res opts]\n"
+        "    if {[lindex $args 0] in {%s}} {\n"
+        "        after cancel %s\n"
+        "        after idle %s\n"
+        "    }\n"
+        "    return -options $opts $res\n"
+        "}" % (proc, orig, " ".join(sorted(_REDRAW_COMMANDS)), park_cmd, park_cmd))
+    widget.tk.call("rename", name, orig)
+    widget.tk.call("rename", proc, name)
+    widget._tclCommands.append(name)
+    widget._htk_proxy = True
+
+
 def fix_text_widget(widget, whole_lines=None):
     """מתאים חלון טקסט לעברית לפי המצב:
       - whole_lines: בחירה בעכבר של שורות שלמות בלבד, והסמן תמיד בתחילת שורה.
         ברירת מחדל: בכל המצבים חוץ מ-native. נגד ה'קפיצה' בווינדוס ונגד העתקה הפוכה בלינוקס 8.6.
-      - בווינדוס: אחרי כל לחיצה השורות שנגעו בהן נכתבות מחדש (שלא יישארו חתוכות).
+      - בווינדוס: אחרי כל לחיצה השורות שנגעו בהן נכתבות מחדש (שלא יישארו חתוכות), וסימנים ש-Tk מזיז לבד
+        (העכבר מעל הטקסט, גלילה, מקלדת) מוחזרים תמיד לתחילת השורה, כדי ששום שורה לא תיחתך ו"תקפוץ".
       - העתקה (Ctrl+C): מחזירה את הטקסט המקורי בסדר הכתיבה, בלי תווים בלתי נראים.
     """
     if whole_lines is None:
@@ -501,8 +569,11 @@ def fix_text_widget(widget, whole_lines=None):
             return "break"
 
         for seq, fn in (("<Button-1>", press), ("<B1-Motion>", motion),
-                        ("<Double-1>", select_line), ("<Triple-1>", select_line)):
+                        ("<Double-1>", select_line), ("<Triple-1>", select_line),
+                        ("<Shift-Button-1>", motion)):
             widget.bind(seq, fn)
+        if refresh:
+            _keep_lines_whole(widget)
 
     def copy(e=None):
         try:
