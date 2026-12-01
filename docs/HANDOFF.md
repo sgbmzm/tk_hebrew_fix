@@ -12,6 +12,8 @@
 
 ‏אסור לשבור שום דבר שעבד בגרסה קודמת - רק לשפר. התוכנות מתקינות `tk-hebrew-fix>=0.5` בלי גבול עליון. הכללים: [`CLAUDE.md`](../CLAUDE.md), הבדיקה: `tests/compat_test.py`.
 
+‏**גופן בווינדוס:** טקסט עברי מעורב חייב גופן שיש בו את תווי הכיוון. אסור Courier / Courier New ו-David; מותר Arial, Tahoma, Segoe UI, Times New Roman. פירוט ב-[`CLAUDE.md`](../CLAUDE.md).
+
 ## ‏מה יש כאן
 
 | ‏קובץ | ‏מה הוא |
