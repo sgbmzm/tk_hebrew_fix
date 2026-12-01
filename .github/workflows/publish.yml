@@ -23,6 +23,8 @@ jobs:
           if [ "v$V" != "${{ github.ref_name }}" ]; then
             echo "The tag ${{ github.ref_name }} is not the version in tk_hebrew_fix.py ($V)"; exit 1
           fi
+      - name: Backward compatibility - a version that breaks anything is never published
+        run: python tests/compat_test.py
       - name: Build
         run: |
           pip install build
