@@ -1,0 +1,25 @@
+{
+ "python": "3.13.5",
+ "tkinter_file": "/usr/lib/python3.13/tkinter/__init__.py",
+ "_tkinter_file": "/opt/tkonly/_tkinter.cpython-313-x86_64-linux-gnu.so",
+ "tk": "9.1.0",
+ "ok": [
+  "label_button_entry",
+  "text_tags",
+  "listbox",
+  "canvas",
+  "menu",
+  "spinbox_scale",
+  "ttk_combobox",
+  "ttk_treeview",
+  "ttk_notebook",
+  "ttk_style",
+  "photoimage",
+  "font_families",
+  "variables_trace",
+  "clipboard",
+  "wm_title_geometry",
+  "after_update"
+ ],
+ "errors": {}
+}

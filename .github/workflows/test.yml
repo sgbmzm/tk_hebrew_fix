@@ -1,0 +1,74 @@
+# בדיקת המודול עם הפייתון הרגיל: לינוקס (Debian 12, Tk 8.6, מצב visual) וווינדוס (Tk 8.6, מצב embed).
+# נכשל אם בדיקה נכשלה. צילומים ותוצאות נשמרים ב-results/module/.
+name: Test tk_hebrew_fix
+
+on:
+  push:
+    paths:
+      - "tk_hebrew_fix.py"
+      - "tests/module_test.py"
+      - ".github/workflows/test.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    container: debian:bookworm
+    timeout-minutes: 15
+    steps:
+      - name: System packages
+        run: |
+          apt-get update -q
+          DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends \
+            git ca-certificates xvfb xauth imagemagick fonts-dejavu-core python3-tk
+      - uses: actions/checkout@v4
+      - name: Run
+        run: |
+          mkdir -p results/module
+          xvfb-run -a -s "-screen 0 900x700x24" python3 tests/module_test.py results/module/linux_tk86.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: module-linux
+          path: results/module
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Run
+        shell: bash
+        run: |
+          pip install -q pillow
+          mkdir -p results/module
+          python tests/module_test.py results/module/windows_tk86.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: module-windows
+          path: results/module
+
+  collect:
+    needs: [linux, windows]
+    if: always() && !cancelled()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dl
+      - name: Commit results
+        run: |
+          mkdir -p results/module
+          cp dl/module-*/* results/module/ 2>/dev/null || true
+          git config user.name "build-bot"
+          git config user.email "actions@github.com"
+          git add -f results/module
+          git commit -qm "module test: results [skip ci]" && git pull -q --rebase -X theirs && git push || echo "nothing to push"

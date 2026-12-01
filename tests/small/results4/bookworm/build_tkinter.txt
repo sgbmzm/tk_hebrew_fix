@@ -1,0 +1,9 @@
+python=3.11.2
+compiled=no
+tkinter_build_seconds=1
+total 8
+drwxr-xr-x 2 root root 4096 Dec  1 06:08 .
+drwxr-xr-x 1 root root 4096 Dec  1 06:08 ..
+size_tkinter_so=4.0K
+size_tcltk91=11M
+size_packed=4.9M

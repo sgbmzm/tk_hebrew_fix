@@ -1,0 +1,136 @@
+# דוגמה מוכנה לאריזה של תוכנת tkinter בעברית עם PyInstaller, עם הפייתון הרגיל (בלי Tk 9.1). להעתקה לכל תוכנה.
+#  - ווינדוס: קובץ exe אחד.
+#  - לינוקס: תיקייה, נארזת בתוך Debian 12 כדי שתרוץ על כל לינוקס עם glibc 2.36 ומעלה; נבדקת גם על Ubuntu 24.04.
+# כל חבילה נפתחת ומצולמת (results/package/). רץ ידנית, או כשמשנים את הדוגמה.
+name: Package example app
+
+on:
+  push:
+    paths:
+      - "examples/**"
+      - ".github/workflows/package_example.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  APP: hello_hebrew
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Package
+        shell: bash
+        run: |
+          pip install -q pyinstaller pillow
+          cp tk_hebrew_fix.py examples/
+          cd examples && pyinstaller -y --noconsole --onefile --name $APP $APP.py > /dev/null 2>&1
+          ls -la dist
+      - name: Start the exe and take a screenshot
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force results/package | Out-Null
+          $p = Start-Process examples\dist\$env:APP.exe -PassThru
+          Start-Sleep -Seconds 12
+          python -c "from PIL import ImageGrab; ImageGrab.grab(bbox=(0,0,700,560)).save('results/package/windows.png')"
+          if ($p.HasExited) { "exited $($p.ExitCode)" | Out-File results/package/windows.txt; exit 1 }
+          "running" | Out-File results/package/windows.txt
+          Stop-Process -Id $p.Id -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shot-windows
+          path: results/package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hello_hebrew_windows_x64
+          path: examples/dist/*.exe
+
+  linux:
+    runs-on: ubuntu-24.04
+    container: debian:bookworm
+    timeout-minutes: 20
+    steps:
+      - name: System packages
+        run: |
+          apt-get update -q
+          DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends \
+            git ca-certificates binutils python3-tk python3-pip libpython3.11 \
+            xvfb xauth imagemagick fonts-dejavu-core
+      - uses: actions/checkout@v4
+      - name: Package
+        run: |
+          pip3 install -q --break-system-packages pyinstaller
+          cp tk_hebrew_fix.py examples/
+          cd examples && python3 -m PyInstaller -y --onedir --name $APP $APP.py 2>&1 | grep -E "WARNING|ERROR|PyInstaller:" || true
+          tar czf /tmp/${APP}_linux_x86_64.tar.gz -C dist $APP
+      - name: Start it and take a screenshot
+        run: |
+          mkdir -p results/package
+          Xvfb :99 -screen 0 700x560x24 & sleep 2
+          DISPLAY=:99 examples/dist/$APP/$APP & PID=$!
+          sleep 8
+          DISPLAY=:99 import -window root results/package/linux_debian12.png
+          kill $PID
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shot-linux
+          path: results/package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hello_hebrew_linux_x86_64
+          path: /tmp/hello_hebrew_linux_x86_64.tar.gz
+          compression-level: 0
+
+  other_distro:   # האם החבילה רצה גם על הפצה אחרת, בלי פייתון ובלי Tk מותקנים
+    needs: linux
+    runs-on: ubuntu-24.04
+    container: ubuntu:24.04
+    timeout-minutes: 15
+    steps:
+      - name: Minimal desktop only
+        run: |
+          apt-get update -q
+          DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends \
+            xvfb xauth imagemagick fonts-dejavu-core
+      - uses: actions/download-artifact@v4
+        with:
+          name: hello_hebrew_linux_x86_64
+      - name: Run
+        run: |
+          mkdir -p results/package
+          tar xzf hello_hebrew_linux_x86_64.tar.gz
+          Xvfb :99 -screen 0 700x560x24 & sleep 2
+          DISPLAY=:99 ./$APP/$APP & PID=$!
+          sleep 8
+          DISPLAY=:99 import -window root results/package/linux_on_ubuntu24.png
+          kill $PID
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shot-ubuntu24
+          path: results/package
+
+  collect:
+    needs: [windows, linux, other_distro]
+    if: always() && !cancelled()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: "shot-*"
+          path: dl
+      - name: Commit screenshots
+        run: |
+          mkdir -p results/package
+          cp dl/*/* results/package/ 2>/dev/null || true
+          git config user.name "build-bot"
+          git config user.email "actions@github.com"
+          git add -f results/package
+          git commit -qm "package example: screenshots [skip ci]" && git pull -q --rebase -X theirs && git push || echo "nothing to push"

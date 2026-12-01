@@ -1,0 +1,39 @@
+{
+ "mode": "rtl_win91",
+ "system": "Windows",
+ "machine": "AMD64",
+ "python": "3.13.17",
+ "tk": "9.1.0",
+ "selection": [
+  {
+   "line": "זריחה: 04:54:11",
+   "stored": "04:54:11 :‎זריחה‎",
+   "double_click_right_word": ":",
+   "copy_full_line": "4:5",
+   "drag_right_half": "54:11"
+  },
+  {
+   "line": "מיקום ה-SNP (ברצף)",
+   "stored": "(‎ברצף‎) SNP-‎מיקום ה‎",
+   "double_click_right_word": "ברצף",
+   "copy_full_line": "SNP-‎מיקום ",
+   "drag_right_half": "SNP-‎מיקום ה"
+  },
+  {
+   "line": "שלום world",
+   "stored": "world ‎שלום‎",
+   "double_click_right_word": "שלום",
+   "copy_full_line": "orld ‎שלום",
+   "drag_right_half": " ‎שלום‎\n"
+  }
+ ],
+ "typed_entry": "שלום 12:30 world (בדיקה)",
+ "typed_text": "שלום 12:30 world (בדיקה)",
+ "center_auto_tag": true,
+ "center_auto_tag_ranges": [],
+ "center_tag_order": [
+  "sel",
+  "c",
+  "tk_rtl_right"
+ ]
+}

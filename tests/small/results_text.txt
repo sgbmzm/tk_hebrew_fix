@@ -1,0 +1,132 @@
+
+מקור: שלום עולם | FriBidi auto: םלוע םולש | FriBidi RTL: םלוע םולש
+   reverse הגדול    םלוע םולש   auto✓ rtl✓
+   rtl_text.visual  םלוע םולש   auto✓ rtl✓
+   python-bidi      םלוע םולש   auto✓ rtl✓
+   python-bidi RTL  םלוע םולש   auto✓ rtl✓
+
+מקור: Hello world | FriBidi auto: Hello world | FriBidi RTL: Hello world
+   reverse הגדול    world Hello   ✗
+   rtl_text.visual  Hello world   auto✓ rtl✓
+   python-bidi      Hello world   auto✓ rtl✓
+   python-bidi RTL  Hello world   auto✓ rtl✓
+
+מקור: זריחה: 04:54:11 | FriBidi auto: 04:54:11 :החירז | FriBidi RTL: 04:54:11 :החירז
+   reverse הגדול    11:54:04 :החירז   ✗
+   rtl_text.visual  04:54:11 :החירז   auto✓ rtl✓
+   python-bidi      04:54:11 :החירז   auto✓ rtl✓
+   python-bidi RTL  04:54:11 :החירז   auto✓ rtl✓
+
+מקור: תאריך: 30/11/2026 | FriBidi auto: 30/11/2026 :ךיראת | FriBidi RTL: 30/11/2026 :ךיראת
+   reverse הגדול    2026/11/30 :ךיראת   ✗
+   rtl_text.visual  30/11/2026 :ךיראת   auto✓ rtl✓
+   python-bidi      30/11/2026 :ךיראת   auto✓ rtl✓
+   python-bidi RTL  30/11/2026 :ךיראת   auto✓ rtl✓
+
+מקור: חצות: 24:00 | FriBidi auto: 24:00 :תוצח | FriBidi RTL: 24:00 :תוצח
+   reverse הגדול    00:24 :תוצח   ✗
+   rtl_text.visual  24:00 :תוצח   auto✓ rtl✓
+   python-bidi      24:00 :תוצח   auto✓ rtl✓
+   python-bidi RTL  24:00 :תוצח   auto✓ rtl✓
+
+מקור: ה׳תשפ״ז | FriBidi auto: ז״פשת׳ה | FriBidi RTL: ז״פשת׳ה
+   reverse הגדול    ז״פשת׳ה   auto✓ rtl✓
+   rtl_text.visual  ז״פשת׳ה   auto✓ rtl✓
+   python-bidi      ז״פשת׳ה   auto✓ rtl✓
+   python-bidi RTL  ז״פשת׳ה   auto✓ rtl✓
+
+מקור: בְּרֵאשִׁית בָּרָא | FriBidi auto: ארָבָּ תישִׁארֵבְּ | FriBidi RTL: ארָבָּ תישִׁארֵבְּ
+   reverse הגדול    אָרָּב תיִׁשאֵרְּב   ✗
+   rtl_text.visual  אָרָּב תיִׁשאֵרְּב   ✗
+   python-bidi      אָרָּב תיִׁשאֵרְּב   ✗
+   python-bidi RTL  אָרָּב תיִׁשאֵרְּב   ✗
+
+מקור: גובה 750 מטר | FriBidi auto: רטמ 750 הבוג | FriBidi RTL: רטמ 750 הבוג
+   reverse הגדול    רטמ 750 הבוג   auto✓ rtl✓
+   rtl_text.visual  רטמ 750 הבוג   auto✓ rtl✓
+   python-bidi      רטמ 750 הבוג   auto✓ rtl✓
+   python-bidi RTL  רטמ 750 הבוג   auto✓ rtl✓
+
+מקור: קו רוחב: 31.778, קו אורך: -46.86° | FriBidi auto: 46.86°- :ךרוא וק ,31.778 :בחור וק | FriBidi RTL: 46.86°- :ךרוא וק ,31.778 :בחור וק
+   reverse הגדול    °46.86- :ךרוא וק ,31.778 :בחור וק   ✗
+   rtl_text.visual  46.86°- :ךרוא וק ,31.778 :בחור וק   auto✓ rtl✓
+   python-bidi      46.86°- :ךרוא וק ,31.778 :בחור וק   auto✓ rtl✓
+   python-bidi RTL  46.86°- :ךרוא וק ,31.778 :בחור וק   auto✓ rtl✓
+
+מקור: שקיעה 19:45 (למחרת) | FriBidi auto: (תרחמל) 19:45 העיקש | FriBidi RTL: (תרחמל) 19:45 העיקש
+   reverse הגדול    (תרחמל) 45:19 העיקש   ✗
+   rtl_text.visual  (תרחמל) 19:45 העיקש   auto✓ rtl✓
+   python-bidi      )תרחמל( 19:45 העיקש   ✗
+   python-bidi RTL  )תרחמל( 19:45 העיקש   ✗
+
+מקור: (שלום) 12:30 | FriBidi auto: 12:30 (םולש) | FriBidi RTL: 12:30 (םולש)
+   reverse הגדול    30:12 (םולש)   ✗
+   rtl_text.visual  12:30 (םולש)   auto✓ rtl✓
+   python-bidi      12:30 )םולש(   ✗
+   python-bidi RTL  12:30 )םולש(   ✗
+
+מקור: שעה (זמנית (גר״א)) 5 | FriBidi auto: 5 ((א״רג) תינמז) העש | FriBidi RTL: 5 ((א״רג) תינמז) העש
+   reverse הגדול    5 ((א״רג) תינמז) העש   auto✓ rtl✓
+   rtl_text.visual  5 ((א״רג) תינמז) העש   auto✓ rtl✓
+   python-bidi      5 ))א״רג( תינמז( העש   ✗
+   python-bidi RTL  5 ))א״רג( תינמז( העש   ✗
+
+מקור: מיקום ה-SNP (ברצף) | FriBidi auto: (ףצרב) SNP-ה םוקימ | FriBidi RTL: (ףצרב) SNP-ה םוקימ
+   reverse הגדול    (ףצרב) SNP-ה םוקימ   auto✓ rtl✓
+   rtl_text.visual  (ףצרב) SNP-ה םוקימ   auto✓ rtl✓
+   python-bidi      )ףצרב( SNP-ה םוקימ   ✗
+   python-bidi RTL  )ףצרב( SNP-ה םוקימ   ✗
+
+מקור: שלום world | FriBidi auto: world םולש | FriBidi RTL: world םולש
+   reverse הגדול    world םולש   auto✓ rtl✓
+   rtl_text.visual  world םולש   auto✓ rtl✓
+   python-bidi      world םולש   auto✓ rtl✓
+   python-bidi RTL  world םולש   auto✓ rtl✓
+
+מקור: Hello שלום | FriBidi auto: Hello םולש | FriBidi RTL: םולש Hello
+   reverse הגדול    םולש Hello   rtl✓
+   rtl_text.visual  םולש Hello   rtl✓
+   python-bidi      Hello םולש   auto✓ 
+   python-bidi RTL  םולש Hello   rtl✓
+
+מקור: Haplogroup T1a1j - ענף יהודי | FriBidi auto: Haplogroup T1a1j - ידוהי ףנע | FriBidi RTL: ידוהי ףנע - Haplogroup T1a1j
+   reverse הגדול    ידוהי ףנע - T1a1j Haplogroup   ✗
+   rtl_text.visual  ידוהי ףנע - Haplogroup T1a1j   rtl✓
+   python-bidi      Haplogroup T1a1j - ידוהי ףנע   auto✓ 
+   python-bidi RTL  ידוהי ףנע - Haplogroup T1a1j   rtl✓
+
+מקור: ענף J-Z640 > J-FGC5 | FriBidi auto: J-Z640 > J-FGC5 ףנע | FriBidi RTL: J-Z640 > J-FGC5 ףנע
+   reverse הגדול    J-FGC5 < J-Z640 ףנע   ✗
+   rtl_text.visual  J-Z640 > J-FGC5 ףנע   auto✓ rtl✓
+   python-bidi      J-Z640 > J-FGC5 ףנע   auto✓ rtl✓
+   python-bidi RTL  J-Z640 > J-FGC5 ףנע   auto✓ rtl✓
+
+מקור: הפרש 20% מתוך 3.5 | FriBidi auto: 3.5 ךותמ 20% שרפה | FriBidi RTL: 3.5 ךותמ 20% שרפה
+   reverse הגדול    3.5 ךותמ %20 שרפה   ✗
+   rtl_text.visual  3.5 ךותמ 20% שרפה   auto✓ rtl✓
+   python-bidi      3.5 ךותמ 20% שרפה   auto✓ rtl✓
+   python-bidi RTL  3.5 ךותמ 20% שרפה   auto✓ rtl✓
+
+מקור: אזור זמן: UTC+2 | FriBidi auto: UTC+2 :ןמז רוזא | FriBidi RTL: UTC+2 :ןמז רוזא
+   reverse הגדול    2+UTC :ןמז רוזא   ✗
+   rtl_text.visual  UTC+2 :ןמז רוזא   auto✓ rtl✓
+   python-bidi      UTC+2 :ןמז רוזא   auto✓ rtl✓
+   python-bidi RTL  UTC+2 :ןמז רוזא   auto✓ rtl✓
+
+מקור: 1 ראש השנה: שבת | FriBidi auto: תבש :הנשה שאר 1 | FriBidi RTL: תבש :הנשה שאר 1
+   reverse הגדול    תבש :הנשה שאר 1   auto✓ rtl✓
+   rtl_text.visual  תבש :הנשה שאר 1   auto✓ rtl✓
+   python-bidi      תבש :הנשה שאר 1   auto✓ rtl✓
+   python-bidi RTL  תבש :הנשה שאר 1   auto✓ rtl✓
+
+מקור: Sunrise 05:12 זריחה | FriBidi auto: Sunrise 05:12 החירז | FriBidi RTL: החירז Sunrise 05:12
+   reverse הגדול    החירז 12:05 Sunrise   ✗
+   rtl_text.visual  החירז Sunrise 05:12   rtl✓
+   python-bidi      Sunrise 05:12 החירז   auto✓ 
+   python-bidi RTL  החירז Sunrise 05:12   rtl✓
+
+סה"כ 21 מחרוזות
+reverse הגדול     זהה ל-FriBidi auto:  7   זהה ל-FriBidi RTL:  8
+rtl_text.visual   זהה ל-FriBidi auto: 17   זהה ל-FriBidi RTL: 20
+python-bidi       זהה ל-FriBidi auto: 16   זהה ל-FriBidi RTL: 13
+python-bidi RTL   זהה ל-FriBidi auto: 13   זהה ל-FriBidi RTL: 16

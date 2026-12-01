@@ -1,0 +1,10 @@
+python=3.13.5
+compiled=yes
+tkinter_build_seconds=2
+total 92
+drwxr-xr-x 2 root root  4096 Dec  1 06:12 .
+drwxr-xr-x 1 root root  4096 Dec  1 06:12 ..
+-rwxr-xr-x 1 root root 82176 Dec  1 06:12 _tkinter.cpython-313-x86_64-linux-gnu.so
+size_tkinter_so=88K
+size_tcltk91=11M
+size_packed=4.9M

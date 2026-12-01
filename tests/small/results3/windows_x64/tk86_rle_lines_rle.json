@@ -1,0 +1,13 @@
+{
+ "mode": "rle,lines,rle",
+ "system": "Windows",
+ "machine": "AMD64",
+ "tk": "8.6.15",
+ "insert_after_click": "2.0",
+ "selected": "‫מיקום ה-SNP (ברצף) 12:30‬",
+ "entry_raw": "‫שלום 12:30 world (בדיקה)",
+ "line2_pieces": [
+  "‫מיקום ה-SNP ",
+  "(ברצף) 12:30‬"
+ ]
+}

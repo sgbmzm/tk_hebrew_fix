@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+examples/dist/
+examples/build/
+examples/*.spec
+examples/tk_hebrew_fix.py
