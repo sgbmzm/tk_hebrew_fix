@@ -4,3 +4,5 @@ examples/dist/
 examples/build/
 examples/*.spec
 examples/tk_hebrew_fix.py
+dist/
+*.egg-info/

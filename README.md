@@ -18,9 +18,20 @@
 
 ‏כל השורות בטבלה נבדקו בצילומי מסך. הפירוט: [`tests/small/RESULTS.md`](tests/small/RESULTS.md).
 
-## ‏שימוש
+## ‏התקנה
 
-‏מעתיקים את `tk_hebrew_fix.py` ליד התוכנה, ואז:
+```
+pip install tk-hebrew-fix
+```
+
+‏ב-Thonny: Tools ← Manage packages ← לחפש `tk-hebrew-fix`. בתוכנה ארוזה (PyInstaller) המודול נארז לבד.
+‏בקובץ הדרישות של תוכנה כדאי לקבוע טווח גרסאות, למשל `tk-hebrew-fix>=0.5,<0.6`, כדי ששינוי גדול במודול לא ישבור אותה.
+‏אפשר גם בלי התקנה: להעתיק את `tk_hebrew_fix.py` ליד התוכנה.
+
+‏גרסה חדשה מתפרסמת לבד כשמעלים תגית `vX.Y.Z` (זהה ל-`__version__` בקובץ): [`.github/workflows/publish.yml`](.github/workflows/publish.yml).
+
+
+‏מתקינים (או מעתיקים את `tk_hebrew_fix.py` ליד התוכנה), ואז:
 
 ```python
 import tkinter as tk

@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tk-hebrew-fix"
+dynamic = ["version"]
+description = "Correct Hebrew (right-to-left) text in tkinter programs on Windows and Linux - one file, no dependencies"
+readme = "README.md"
+requires-python = ">=3.8"
+authors = [{ name = "sgbmzm" }]
+keywords = ["tkinter", "hebrew", "rtl", "bidi", "right-to-left"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Topic :: Software Development :: User Interfaces",
+    "Natural Language :: Hebrew",
+]
+
+[project.urls]
+Homepage = "https://github.com/sgbmzm/tk_hebrew_fix"
+
+[tool.setuptools]
+py-modules = ["tk_hebrew_fix"]
+
+[tool.setuptools.dynamic]
+version = { attr = "tk_hebrew_fix.__version__" }
