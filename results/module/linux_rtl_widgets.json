@@ -7,6 +7,7 @@
  "click_label_he": true,
  "click_label_en": true,
  "all_fit": true,
+ "brackets_not_split": true,
  "copy_has_no_marks": true,
  "shot": "No module named 'PIL'",
  "lines_narrow": 14,
