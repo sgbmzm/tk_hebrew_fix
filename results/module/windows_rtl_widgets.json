@@ -1,0 +1,14 @@
+{
+ "mode": "embed",
+ "version": "0.6.0",
+ "lines_wide": 10,
+ "he_box_right_of_text": true,
+ "en_box_left_of_text": true,
+ "click_label_he": true,
+ "click_label_en": true,
+ "all_fit": true,
+ "copy_has_no_marks": true,
+ "lines_narrow": 13,
+ "rewraps_on_resize": true,
+ "ok": true
+}
