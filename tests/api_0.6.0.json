@@ -1,0 +1,420 @@
+{
+ "DRAW_LIMIT_BYTES": {
+  "kind": "value",
+  "type": "NoneType"
+ },
+ "LRM": {
+  "kind": "value",
+  "type": "str"
+ },
+ "MODE": {
+  "kind": "value",
+  "type": "str"
+ },
+ "MODES": {
+  "kind": "value",
+  "type": "tuple"
+ },
+ "NATIVE_BIDI": {
+  "kind": "value",
+  "type": "bool"
+ },
+ "PDF": {
+  "kind": "value",
+  "type": "str"
+ },
+ "RLE": {
+  "kind": "value",
+  "type": "str"
+ },
+ "RLM": {
+  "kind": "value",
+  "type": "str"
+ },
+ "TEXT_IS_LOGICAL": {
+  "kind": "value",
+  "type": "bool"
+ },
+ "TK_SHOWS_HEBREW": {
+  "kind": "value",
+  "type": "bool"
+ },
+ "askokcancel": {
+  "kind": "function",
+  "params": [
+   [
+    "title",
+    "POSITIONAL_OR_KEYWORD",
+    "None"
+   ],
+   [
+    "message",
+    "POSITIONAL_OR_KEYWORD",
+    "None"
+   ],
+   [
+    "options",
+    "VAR_KEYWORD",
+    null
+   ]
+  ]
+ },
+ "askquestion": {
+  "kind": "function",
+  "params": [
+   [
+    "title",
+    "POSITIONAL_OR_KEYWORD",
+    "None"
+   ],
+   [
+    "message",
+    "POSITIONAL_OR_KEYWORD",
+    "None"
+   ],
+   [
+    "options",
+    "VAR_KEYWORD",
+    null
+   ]
+  ]
+ },
+ "askretrycancel": {
+  "kind": "function",
+  "params": [
+   [
+    "title",
+    "POSITIONAL_OR_KEYWORD",
+    "None"
+   ],
+   [
+    "message",
+    "POSITIONAL_OR_KEYWORD",
+    "None"
+   ],
+   [
+    "options",
+    "VAR_KEYWORD",
+    null
+   ]
+  ]
+ },
+ "askyesno": {
+  "kind": "function",
+  "params": [
+   [
+    "title",
+    "POSITIONAL_OR_KEYWORD",
+    "None"
+   ],
+   [
+    "message",
+    "POSITIONAL_OR_KEYWORD",
+    "None"
+   ],
+   [
+    "options",
+    "VAR_KEYWORD",
+    null
+   ]
+  ]
+ },
+ "askyesnocancel": {
+  "kind": "function",
+  "params": [
+   [
+    "title",
+    "POSITIONAL_OR_KEYWORD",
+    "None"
+   ],
+   [
+    "message",
+    "POSITIONAL_OR_KEYWORD",
+    "None"
+   ],
+   [
+    "options",
+    "VAR_KEYWORD",
+    null
+   ]
+  ]
+ },
+ "checkbutton": {
+  "kind": "function",
+  "params": [
+   [
+    "parent",
+    "POSITIONAL_OR_KEYWORD",
+    null
+   ],
+   [
+    "text",
+    "POSITIONAL_OR_KEYWORD",
+    null
+   ],
+   [
+    "variable",
+    "POSITIONAL_OR_KEYWORD",
+    "None"
+   ],
+   [
+    "command",
+    "POSITIONAL_OR_KEYWORD",
+    "None"
+   ],
+   [
+    "options",
+    "VAR_KEYWORD",
+    null
+   ]
+  ]
+ },
+ "clean": {
+  "kind": "function",
+  "params": [
+   [
+    "text",
+    "POSITIONAL_OR_KEYWORD",
+    null
+   ]
+  ]
+ },
+ "entry_get": {
+  "kind": "function",
+  "params": [
+   [
+    "entry",
+    "POSITIONAL_OR_KEYWORD",
+    null
+   ]
+  ]
+ },
+ "fix_entry": {
+  "kind": "function",
+  "params": [
+   [
+    "entry",
+    "POSITIONAL_OR_KEYWORD",
+    null
+   ]
+  ]
+ },
+ "fix_text_widget": {
+  "kind": "function",
+  "params": [
+   [
+    "widget",
+    "POSITIONAL_OR_KEYWORD",
+    null
+   ],
+   [
+    "whole_lines",
+    "POSITIONAL_OR_KEYWORD",
+    "None"
+   ]
+  ]
+ },
+ "has_hebrew": {
+  "kind": "function",
+  "params": [
+   [
+    "text",
+    "POSITIONAL_OR_KEYWORD",
+    null
+   ]
+  ]
+ },
+ "info": {
+  "kind": "function",
+  "params": []
+ },
+ "install": {
+  "kind": "function",
+  "params": []
+ },
+ "line_fits": {
+  "kind": "function",
+  "params": [
+   [
+    "line",
+    "POSITIONAL_OR_KEYWORD",
+    null
+   ]
+  ]
+ },
+ "prepare": {
+  "kind": "function",
+  "params": [
+   [
+    "text",
+    "POSITIONAL_OR_KEYWORD",
+    null
+   ]
+  ]
+ },
+ "prepare_dialog": {
+  "kind": "function",
+  "params": [
+   [
+    "text",
+    "POSITIONAL_OR_KEYWORD",
+    null
+   ]
+  ]
+ },
+ "prepare_title": {
+  "kind": "function",
+  "params": [
+   [
+    "text",
+    "POSITIONAL_OR_KEYWORD",
+    null
+   ]
+  ]
+ },
+ "reverse": {
+  "kind": "function",
+  "params": [
+   [
+    "text",
+    "POSITIONAL_OR_KEYWORD",
+    null
+   ]
+  ]
+ },
+ "showerror": {
+  "kind": "function",
+  "params": [
+   [
+    "title",
+    "POSITIONAL_OR_KEYWORD",
+    "None"
+   ],
+   [
+    "message",
+    "POSITIONAL_OR_KEYWORD",
+    "None"
+   ],
+   [
+    "options",
+    "VAR_KEYWORD",
+    null
+   ]
+  ]
+ },
+ "showinfo": {
+  "kind": "function",
+  "params": [
+   [
+    "title",
+    "POSITIONAL_OR_KEYWORD",
+    "None"
+   ],
+   [
+    "message",
+    "POSITIONAL_OR_KEYWORD",
+    "None"
+   ],
+   [
+    "options",
+    "VAR_KEYWORD",
+    null
+   ]
+  ]
+ },
+ "showwarning": {
+  "kind": "function",
+  "params": [
+   [
+    "title",
+    "POSITIONAL_OR_KEYWORD",
+    "None"
+   ],
+   [
+    "message",
+    "POSITIONAL_OR_KEYWORD",
+    "None"
+   ],
+   [
+    "options",
+    "VAR_KEYWORD",
+    null
+   ]
+  ]
+ },
+ "text_fill": {
+  "kind": "function",
+  "params": [
+   [
+    "widget",
+    "POSITIONAL_OR_KEYWORD",
+    null
+   ],
+   [
+    "text",
+    "POSITIONAL_OR_KEYWORD",
+    null
+   ],
+   [
+    "margin_px",
+    "POSITIONAL_OR_KEYWORD",
+    "24"
+   ]
+  ]
+ },
+ "text_insert": {
+  "kind": "function",
+  "params": [
+   [
+    "widget",
+    "POSITIONAL_OR_KEYWORD",
+    null
+   ],
+   [
+    "index",
+    "POSITIONAL_OR_KEYWORD",
+    null
+   ],
+   [
+    "text",
+    "POSITIONAL_OR_KEYWORD",
+    null
+   ],
+   [
+    "tags",
+    "VAR_POSITIONAL",
+    null
+   ]
+  ]
+ },
+ "visual": {
+  "kind": "function",
+  "params": [
+   [
+    "line",
+    "POSITIONAL_OR_KEYWORD",
+    null
+   ]
+  ]
+ },
+ "wrap_lines": {
+  "kind": "function",
+  "params": [
+   [
+    "text",
+    "POSITIONAL_OR_KEYWORD",
+    null
+   ],
+   [
+    "font",
+    "POSITIONAL_OR_KEYWORD",
+    null
+   ],
+   [
+    "width_px",
+    "POSITIONAL_OR_KEYWORD",
+    null
+   ]
+  ]
+ }
+}

@@ -83,7 +83,7 @@ _frozen_tk_library()
 
 import tkinter  # noqa: E402
 
-__version__ = "0.5.2"
+__version__ = "0.6.0"
 
 RLE, PDF, RLM, LRM = "‫", "‬", "‏", "‎"
 _CONTROLS = re.compile("[‎‏‪-‮⁦-⁩]")
@@ -745,6 +745,93 @@ def askyesnocancel(title=None, message=None, **options):
 
 
 _installed = False
+
+
+# ---------------------------------------------------------------------------
+# תוספות 0.6.0: תיבת סימון בעברית, וחלון טקסט ארוך שנשבר לפי רוחב החלון
+# ---------------------------------------------------------------------------
+
+def checkbutton(parent, text, variable=None, command=None, **options):
+    """תיבת סימון עם טקסט. ב-Tk התיבה תמיד משמאל לטקסט; כאן, כשיש בטקסט עברית, התיבה מימין
+    והטקסט אחריה (משמאל לה), כמו בממשק עברי. לחיצה על הטקסט מסמנת גם היא.
+    מחזיר Frame (למקם אותו עם pack/grid כרגיל), עם .checkbutton ו-.label.
+    options: עוברים לתווית (למשל fg, font). טקסט ארוך: לשים לב ל-DRAW_LIMIT_BYTES (200 בתים בווינדוס)."""
+    frame = tkinter.Frame(parent)
+    side = "right" if has_hebrew(text) else "left"
+    cb = tkinter.Checkbutton(frame, variable=variable, command=command)
+    cb.pack(side=side)
+    options.setdefault("cursor", "hand2")
+    lbl = tkinter.Label(frame, text=prepare(text), **options)
+    lbl.pack(side=side)
+
+    def click(_event=None):
+        if str(cb.cget("state")) != "disabled":
+            cb.invoke()                 # כמו לחיצה על התיבה: משנה את המשתנה ומפעיל את command
+
+    lbl.bind("<Button-1>", click)
+    frame.checkbutton, frame.label = cb, lbl
+    return frame
+
+
+def text_fill(widget, text, margin_px=24):
+    """ממלא חלון טקסט (tkinter.Text) בטקסט ארוך, שבור לשורות לפי הרוחב האמיתי של החלון,
+    ושובר מחדש כשמשנים את גודל החלון. כך גם עברית ארוכה לא "קופצת" ולא מתהפכת.
+    text: מחרוזת, או רשימה של (שורה, תג) - התג יכול לקבוע גופן, צבע או יישור (tag_configure).
+    החלון מקבל wrap="none" (השבירה נעשית כאן, עם wrap_lines). ההעתקה מחזירה את הטקסט המקורי
+    (בלי שבירות השורה). השורות נכנסות עם text_insert; מומלץ גם fix_text_widget על החלון."""
+    import tkinter.font as tkfont
+    if isinstance(text, str):
+        items = [(line, None) for line in text.split("\n")]
+    else:
+        items = []
+        for line, tag in text:
+            items += [(x, tag) for x in line.split("\n")]
+    widget._htk_fill = items
+    widget.configure(wrap="none")
+
+    def font_of(tag):
+        f = widget.tag_cget(tag, "font") if tag else ""
+        return tkfont.Font(root=widget, font=f or widget.cget("font"))
+
+    def render(width_px):
+        state = widget.cget("state")
+        widget.configure(state="normal")
+        top = widget.yview()[0]
+        widget.delete("1.0", "end")
+        fonts = {}
+        for line, tag in widget._htk_fill:
+            if tag not in fonts:
+                fonts[tag] = font_of(tag)
+            tags = (tag,) if tag else ()
+            for part in (wrap_lines(line, fonts[tag], width_px) if line else [""]):
+                text_insert(widget, "end", part + "\n", *tags)
+        widget.configure(state=state)
+        widget.yview_moveto(top)
+
+    state = {"width": 0, "job": None}
+
+    def rewrap():
+        state["job"] = None
+        try:
+            pad = int(widget.cget("padx")) * 2 + int(widget.cget("borderwidth")) * 2
+        except (tkinter.TclError, ValueError):
+            pad = 0
+        w = widget.winfo_width() - pad - margin_px
+        if w > 100 and abs(w - state["width"]) > 15:
+            state["width"] = w
+            render(w)
+
+    def on_configure(_event=None):
+        if state["job"]:
+            widget.after_cancel(state["job"])
+        state["job"] = widget.after(150, rewrap)
+
+    if not getattr(widget, "_htk_fill_bound", False):
+        widget.bind("<Configure>", on_configure, add="+")
+        widget._htk_fill_bound = True
+    widget._htk_fill_state = state
+    render(max(300, widget.winfo_width() - margin_px) if widget.winfo_width() > 1 else 600)
+    on_configure()
 
 
 def install():
