@@ -391,6 +391,31 @@ def line_fits(line):
     return len(_prepare_line(line).encode("utf-8")) <= DRAW_LIMIT_BYTES
 
 
+def _keep_brackets(words, font, width_px):
+    """מצרף מילים שבתוך סוגריים ליחידה אחת, כדי ששבירת שורה לא תחצה סוגריים: סוגר בלי בן-זוג בשורה
+    עברית מוצג הפוך ובמקום הלא נכון. רק כשהיחידה כולה נכנסת בשורה אחת; אחרת המילים נשארות נפרדות."""
+    out, i = [], 0
+    while i < len(words):
+        w = words[i]
+        if w.count("(") > w.count(")"):
+            close = None
+            for j in range(i + 1, len(words)):
+                if "(" in words[j]:
+                    break
+                if words[j].count(")") > words[j].count("("):
+                    close = j
+                    break
+            if close is not None:
+                unit = " ".join(words[i:close + 1])
+                if font.measure(unit) <= width_px and line_fits(unit):
+                    out.append(unit)
+                    i = close + 1
+                    continue
+        out.append(w)
+        i += 1
+    return out
+
+
 def wrap_lines(text, font, width_px):
     """שובר טקסט (בסדר הכתיבה) לשורות לפי רוחב בפיקסלים, במילים שלמות.
     במצב visual: לשבור כך ולהציג עם wrap="none", כי שבירה של Tk עצמו מהפכת את סדר השורות.
@@ -398,7 +423,7 @@ def wrap_lines(text, font, width_px):
     lines = []
     for para in text.split("\n"):
         cur = ""
-        for word in para.split(" "):
+        for word in _keep_brackets(para.split(" "), font, width_px):
             test = (cur + " " + word) if cur else word
             if cur and (font.measure(test) > width_px or not line_fits(test)):
                 lines.append(cur)

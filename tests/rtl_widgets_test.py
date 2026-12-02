@@ -51,6 +51,7 @@ root.update()
 res["click_label_he"] = bool(v_he.get()) and "he" in calls
 res["click_label_en"] = bool(v_en.get()) and "en" in calls
 res["all_fit"] = all(htk.line_fits(htk.clean(x)) for x in lines())
+res["brackets_not_split"] = all(htk.clean(x).count("(") == htk.clean(x).count(")") for x in lines())
 t.tag_add("sel", "2.0", "4.end")
 copied = t.event_generate("<<Copy>>") or root.clipboard_get()
 res["copy_has_no_marks"] = htk.clean(copied) == copied
@@ -69,7 +70,7 @@ for _ in range(40):
 res["lines_narrow"] = len(lines())
 res["rewraps_on_resize"] = res["lines_narrow"] > res["lines_wide"]
 ok = all(res[k] for k in ("he_box_right_of_text", "en_box_left_of_text", "click_label_he", "click_label_en",
-                          "all_fit", "copy_has_no_marks", "rewraps_on_resize"))
+                          "all_fit", "brackets_not_split", "copy_has_no_marks", "rewraps_on_resize"))
 res["ok"] = ok
 with open(os.path.splitext(out)[0] + ".json", "w") as f:
     json.dump(res, f, ensure_ascii=True, indent=1)
