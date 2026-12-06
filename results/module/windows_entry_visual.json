@@ -1,0 +1,11 @@
+{
+ "mode": "embed",
+ "version": "0.7.0",
+ "checks": [
+  {
+   "name": "not visual: variable is the entry's textvariable",
+   "ok": true
+  }
+ ],
+ "fails": 0
+}
