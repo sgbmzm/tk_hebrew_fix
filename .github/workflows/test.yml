@@ -13,6 +13,7 @@ on:
       - "tests/api_*.json"
       - "tests/messagebox_test.py"
       - "tests/rtl_widgets_test.py"
+      - "tests/entry_visual_test.py"
       - ".github/workflows/test.yml"
   workflow_dispatch:
 
@@ -40,6 +41,7 @@ jobs:
           # הלוגיקה של ווינדוס (סימנים בתחילת שורה), נבדקת גם כאן במצב embed
           TK_HEBREW_FIX_MODE=embed xvfb-run -a -s "-screen 0 900x700x24" python3 tests/hover_test.py results/module/linux_hover_embed.png
           xvfb-run -a -s "-screen 0 900x700x24" python3 tests/rtl_widgets_test.py results/module/linux_rtl_widgets.png
+          xvfb-run -a -s "-screen 0 900x700x24" python3 tests/entry_visual_test.py results/module/linux_entry_visual.png
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -65,6 +67,7 @@ jobs:
           python tests/hover_test.py results/module/windows_hover.png
           python tests/long_line_test.py results/module/windows_long_line.png
           python tests/rtl_widgets_test.py results/module/windows_rtl_widgets.png
+          python tests/entry_visual_test.py results/module/windows_entry_visual.png
       - name: Message boxes
         timeout-minutes: 3
         shell: bash

@@ -83,7 +83,7 @@ _frozen_tk_library()
 
 import tkinter  # noqa: E402
 
-__version__ = "0.6.0"
+__version__ = "0.7.0"
 
 RLE, PDF, RLM, LRM = "‫", "‬", "‏", "‎"
 _CONTROLS = re.compile("[‎‏‪-‮⁦-⁩]")
@@ -660,6 +660,199 @@ def fix_entry(entry):
 def entry_get(entry):
     """הערך של שדה הקלדה, בלי תווי כיוון."""
     return clean(entry.get())
+
+
+# ---------------------------------------------------------------------------
+# שדה הקלדה בלינוקס עם Tk 8.6 (מצב visual) - חדש ב-0.7.0
+# ב-Tk 8.6 בלינוקס אין סידור דו-כיווני, ולכן עברית שמקלידים בשדה מוצגת הפוך.
+# הטקסט נשמר בסדר ההקלדה במשתנה, והשדה מציג אותו מסודר (visual) דרך משתנה תצוגה נפרד.
+# ---------------------------------------------------------------------------
+
+def _visual_positions(line):
+    """לכל תו בסדר ההקלדה: המקום שלו בתצוגה (משמאל לימין), ו-True אם הוא נכתב מימין לשמאל.
+    אותו חשבון כמו visual, אבל על המקומות במקום על התווים."""
+    n = len(line)
+    if n == 0:
+        return [], []
+    rtl = [x == "R" for x in _resolve(line)]
+    order = list(range(n))
+    i = 0
+    while i < n:                                                # L2
+        if not rtl[i]:
+            j = i
+            while j < n and not rtl[j]:
+                j += 1
+            order[i:j] = order[i:j][::-1]
+            i = j
+        else:
+            i += 1
+    order = order[::-1]
+    pos = [0] * n
+    for v, logical in enumerate(order):
+        pos[logical] = v
+    return pos, rtl
+
+
+def _cursor_visual(line, c):
+    """המקום של הסמן בתצוגה (0..n), כשהסמן בסדר ההקלדה לפני התו c."""
+    n = len(line)
+    if n == 0:
+        return 0
+    if not has_hebrew(line):
+        return min(c, n)
+    pos, rtl = _visual_positions(line)
+    if c >= n:
+        k = n - 1
+        return pos[k] if rtl[k] else pos[k] + 1
+    return pos[c] + 1 if rtl[c] else pos[c]
+
+
+def fix_entry_visual(entry, variable=None):
+    """שדה הקלדה שמציג עברית נכון בלינוקס עם Tk 8.6 (מצב visual): הקלדה, מחיקה, חיצים, Home/End,
+    הדבקה, העתקה וגזירה, ולחיצה בעכבר. הסמן במקום הנכון גם בשורה מעורבת (עברית עם מספרים או אנגלית).
+    variable = StringVar שהתוכנה קוראת ממנו. בו הטקסט תמיד בסדר ההקלדה. אם לא ניתן - נוצר חדש. מחזירה אותו.
+    במצב visual השדה מקבל משתנה תצוגה נפרד, ולכן את הערך קוראים מהמשתנה ולא מ-entry.get().
+    בשאר המצבים רק מחברת את המשתנה לשדה (textvariable). בווינדוס אפשר להוסיף fix_entry, ואז לקרוא עם entry_get."""
+    if variable is None:
+        variable = tkinter.StringVar(entry)
+    if MODE != "visual":
+        entry.configure(textvariable=variable)
+        return variable
+
+    shown = tkinter.StringVar(entry)
+    entry.configure(textvariable=shown)
+    entry._htk_logical, entry._htk_shown = variable, shown   # שלא ייאספו
+    st = {"text": variable.get(), "cur": len(variable.get()), "busy": False}
+
+    def render():
+        s = st["text"]
+        st["busy"] = True
+        shown.set(visual(s) if has_hebrew(s) else s)
+        if variable.get() != s:
+            variable.set(s)
+        st["busy"] = False
+        entry.icursor(_cursor_visual(s, st["cur"]))
+        entry.selection_clear()
+
+    def from_variable(*_):          # התוכנה שינתה את המשתנה (למשל ניקוי): להציג מחדש
+        if not st["busy"]:
+            st["text"] = variable.get()
+            st["cur"] = len(st["text"])
+            render()
+
+    def logical_from_visual(v):
+        s = st["text"]
+        if not has_hebrew(s):
+            return min(v, len(s))
+        return min(range(len(s) + 1), key=lambda c: (abs(_cursor_visual(s, c) - v), c))
+
+    def selected_range():
+        try:
+            a, b = entry.index("sel.first"), entry.index("sel.last")
+        except tkinter.TclError:
+            return None
+        s = st["text"]
+        if not has_hebrew(s):
+            return a, b
+        pos, _ = _visual_positions(s)
+        chosen = [i for i in range(len(s)) if a <= pos[i] < b]
+        return (min(chosen), max(chosen) + 1) if chosen else None
+
+    def delete_range(a, b):
+        st["text"], st["cur"] = st["text"][:a] + st["text"][b:], a
+
+    def insert_text(t):
+        t = clean(t).replace("\n", " ")
+        sel = selected_range()
+        if sel:
+            delete_range(*sel)
+        s, c = st["text"], st["cur"]
+        st["text"], st["cur"] = s[:c] + t + s[c:], c + len(t)
+        render()
+
+    def move_visual(step):
+        s, c = st["text"], st["cur"]
+        if not has_hebrew(s):
+            st["cur"] = max(0, min(len(s), c + step))
+        else:
+            now = _cursor_visual(s, c)
+            options = [k for k in range(len(s) + 1) if (_cursor_visual(s, k) - now) * step > 0]
+            if options:
+                st["cur"] = min(options, key=lambda k: (abs(_cursor_visual(s, k) - (now + step)), k))
+        render()
+
+    def paste(e=None):
+        try:
+            insert_text(entry.clipboard_get())
+        except tkinter.TclError:
+            pass
+        return "break"
+
+    def copy(e=None):
+        sel = selected_range()
+        if sel:
+            entry.clipboard_clear()
+            entry.clipboard_append(st["text"][sel[0]:sel[1]])
+        return "break"
+
+    def cut(e=None):
+        sel = selected_range()
+        if sel:
+            copy()
+            delete_range(*sel)
+            render()
+        return "break"
+
+    def key(e):
+        if str(entry.cget("state")) != "normal":
+            return None
+        s, c = st["text"], st["cur"]
+        ctrl = bool(e.state & 0x4)
+        sym = e.keysym
+        if sym in ("BackSpace", "Delete"):
+            sel = selected_range()
+            if sel:
+                delete_range(*sel)
+            elif sym == "BackSpace" and c > 0:
+                delete_range(c - 1, c)
+            elif sym == "Delete" and c < len(s):
+                delete_range(c, c + 1)
+            render()
+            return "break"
+        if sym in ("Left", "Right"):
+            move_visual(-1 if sym == "Left" else 1)
+            return "break"
+        if sym in ("Home", "KP_Home", "End", "KP_End"):
+            st["cur"] = 0 if sym.endswith("Home") else len(s)
+            render()
+            return "break"
+        if ctrl and sym.lower() == "v":
+            return paste()
+        if ctrl and sym.lower() == "c":
+            return copy()
+        if ctrl and sym.lower() == "x":
+            return cut()
+        if ctrl and sym.lower() == "a":
+            entry.selection_range(0, "end")
+            return "break"
+        if e.char and e.char.isprintable() and not ctrl:
+            insert_text(e.char)
+            return "break"
+        return None                 # Tab, Enter וכו' - כרגיל
+
+    def click(e):                   # אחרי ש-Tk הציב את הסמן: לתרגם למקום בסדר ההקלדה
+        if not entry.selection_present():
+            st["cur"] = logical_from_visual(entry.index("insert"))
+
+    entry._htk_key = key            # לבדיקות (tests/entry_visual_test.py)
+    entry.bind("<Key>", key)
+    entry.bind("<<Paste>>", paste)
+    entry.bind("<<Copy>>", copy)
+    entry.bind("<<Cut>>", cut)
+    entry.bind("<ButtonRelease-1>", click, add="+")
+    variable.trace_add("write", from_variable)
+    render()
+    return variable
 
 
 # ---------------------------------------------------------------------------

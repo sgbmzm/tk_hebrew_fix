@@ -1,0 +1,191 @@
+{
+ "mode": "visual",
+ "version": "0.7.0",
+ "checks": [
+  {
+   "name": "hebrew typing",
+   "ok": true,
+   "got": [
+    "\u05d9\u05e8\u05d5\u05e9\u05dc\u05d9\u05dd",
+    "\u05dd\u05d9\u05dc\u05e9\u05d5\u05e8\u05d9",
+    0
+   ],
+   "expected": [
+    "\u05d9\u05e8\u05d5\u05e9\u05dc\u05d9\u05dd",
+    "\u05dd\u05d9\u05dc\u05e9\u05d5\u05e8\u05d9",
+    0
+   ]
+  },
+  {
+   "name": "backspace",
+   "ok": true,
+   "got": [
+    "\u05d9\u05e8\u05d5\u05e9\u05dc\u05d9",
+    "\u05d9\u05dc\u05e9\u05d5\u05e8\u05d9",
+    0
+   ],
+   "expected": [
+    "\u05d9\u05e8\u05d5\u05e9\u05dc\u05d9",
+    "\u05d9\u05dc\u05e9\u05d5\u05e8\u05d9",
+    0
+   ]
+  },
+  {
+   "name": "hebrew + number (cursor right of the digit)",
+   "ok": true,
+   "got": [
+    "\u05d9\u05e8\u05d5\u05e9\u05dc\u05d9\u05dd 2",
+    "2 \u05dd\u05d9\u05dc\u05e9\u05d5\u05e8\u05d9",
+    1
+   ],
+   "expected": [
+    "\u05d9\u05e8\u05d5\u05e9\u05dc\u05d9\u05dd 2",
+    "2 \u05dd\u05d9\u05dc\u05e9\u05d5\u05e8\u05d9",
+    1
+   ]
+  },
+  {
+   "name": "home",
+   "ok": true,
+   "got": [
+    "\u05d9\u05e8\u05d5\u05e9\u05dc\u05d9\u05dd 2",
+    "2 \u05dd\u05d9\u05dc\u05e9\u05d5\u05e8\u05d9",
+    9
+   ],
+   "expected": [
+    "\u05d9\u05e8\u05d5\u05e9\u05dc\u05d9\u05dd 2",
+    "2 \u05dd\u05d9\u05dc\u05e9\u05d5\u05e8\u05d9",
+    9
+   ]
+  },
+  {
+   "name": "left arrow from the start",
+   "ok": true,
+   "got": [
+    "\u05d9\u05e8\u05d5\u05e9\u05dc\u05d9\u05dd 2",
+    "2 \u05dd\u05d9\u05dc\u05e9\u05d5\u05e8\u05d9",
+    8
+   ],
+   "expected": [
+    "\u05d9\u05e8\u05d5\u05e9\u05dc\u05d9\u05dd 2",
+    "2 \u05dd\u05d9\u05dc\u05e9\u05d5\u05e8\u05d9",
+    8
+   ]
+  },
+  {
+   "name": "typing in the middle",
+   "ok": true,
+   "got": [
+    "\u05d9\u05d1\u05e8\u05d5\u05e9\u05dc\u05d9\u05dd 2",
+    "2 \u05dd\u05d9\u05dc\u05e9\u05d5\u05e8\u05d1\u05d9",
+    8
+   ],
+   "expected": [
+    "\u05d9\u05d1\u05e8\u05d5\u05e9\u05dc\u05d9\u05dd 2",
+    "2 \u05dd\u05d9\u05dc\u05e9\u05d5\u05e8\u05d1\u05d9",
+    8
+   ]
+  },
+  {
+   "name": "brackets",
+   "ok": true,
+   "got": [
+    "\u05d9\u05d1\u05e8\u05d5\u05e9\u05dc\u05d9\u05dd (\u05ea\u05dc \u05d0\u05d1\u05d9\u05d1)",
+    "(\u05d1\u05d9\u05d1\u05d0 \u05dc\u05ea) \u05dd\u05d9\u05dc\u05e9\u05d5\u05e8\u05d1\u05d9",
+    0
+   ],
+   "expected": [
+    "\u05d9\u05d1\u05e8\u05d5\u05e9\u05dc\u05d9\u05dd (\u05ea\u05dc \u05d0\u05d1\u05d9\u05d1)",
+    "(\u05d1\u05d9\u05d1\u05d0 \u05dc\u05ea) \u05dd\u05d9\u05dc\u05e9\u05d5\u05e8\u05d1\u05d9",
+    0
+   ]
+  },
+  {
+   "name": "cleared by the program",
+   "ok": true,
+   "got": [
+    "",
+    "",
+    0
+   ],
+   "expected": [
+    "",
+    "",
+    0
+   ]
+  },
+  {
+   "name": "english only (unchanged)",
+   "ok": true,
+   "got": [
+    "abc",
+    "abc",
+    3
+   ],
+   "expected": [
+    "abc",
+    "abc",
+    3
+   ]
+  },
+  {
+   "name": "paste",
+   "ok": true,
+   "got": [
+    "\u05d1\u05d9\u05ea \u05e9\u05de\u05e9",
+    "\u05e9\u05de\u05e9 \u05ea\u05d9\u05d1",
+    0
+   ],
+   "expected": [
+    "\u05d1\u05d9\u05ea \u05e9\u05de\u05e9",
+    "\u05e9\u05de\u05e9 \u05ea\u05d9\u05d1",
+    0
+   ]
+  },
+  {
+   "name": "delete at the end (nothing to delete)",
+   "ok": true,
+   "got": [
+    "\u05d1\u05d9\u05ea \u05e9\u05de\u05e9",
+    "\u05e9\u05de\u05e9 \u05ea\u05d9\u05d1",
+    0
+   ],
+   "expected": [
+    "\u05d1\u05d9\u05ea \u05e9\u05de\u05e9",
+    "\u05e9\u05de\u05e9 \u05ea\u05d9\u05d1",
+    0
+   ]
+  },
+  {
+   "name": "delete at the start",
+   "ok": true,
+   "got": [
+    "\u05d9\u05ea \u05e9\u05de\u05e9",
+    "\u05e9\u05de\u05e9 \u05ea\u05d9",
+    6
+   ],
+   "expected": [
+    "\u05d9\u05ea \u05e9\u05de\u05e9",
+    "\u05e9\u05de\u05e9 \u05ea\u05d9",
+    6
+   ]
+  },
+  {
+   "name": "screenshot row 1: variable keeps typing order",
+   "ok": true
+  },
+  {
+   "name": "screenshot row 2: variable keeps typing order",
+   "ok": true
+  },
+  {
+   "name": "screenshot row 3: variable keeps typing order",
+   "ok": true
+  },
+  {
+   "name": "screenshot row 4: variable keeps typing order",
+   "ok": true
+  }
+ ],
+ "fails": 0
+}
