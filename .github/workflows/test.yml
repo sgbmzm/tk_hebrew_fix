@@ -36,7 +36,7 @@ jobs:
       - name: Backward compatibility (nothing that worked before may break)
         run: python3 tests/compat_test.py
       - name: Keyboard shortcuts with a Hebrew keyboard
-        run: python3 tests/shortcuts_test.py
+        run: xvfb-run -a python3 tests/shortcuts_test.py
       - name: Run
         run: |
           mkdir -p results/module

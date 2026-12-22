@@ -696,7 +696,7 @@ def fix_shortcuts(widget, actions=None):
     נקראת פעם אחת, אחרי יצירת החלון. לא משנה שום דבר כשהמקלדת באנגלית."""
     if _SYSTEM == "Darwin":
         return widget
-    table = dict(_KEYCODES.get(_SYSTEM, {}), **(actions or {}))
+    table = {**_KEYCODES.get(_SYSTEM, {}), **(actions or {})}
     if not table:
         return widget
 

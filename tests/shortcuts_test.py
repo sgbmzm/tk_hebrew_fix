@@ -44,6 +44,44 @@ CASES = [
 ]
 
 
+def window_check():
+    """
+    חלון אמיתי: מקש עם Ctrl שלא נתן אות אנגלית (כמו מקלדת עברית בווינדוס) מדביק פעם אחת,
+    ומקש אנגלי ממשיך לעבוד בדיוק כמו קודם - פעם אחת בלבד, מ-Tk עצמו.
+    אירוע מדומה עם keysym עברי מקבל קוד מקש 8, ולכן הוא זה שנרשם כאן כהדבקה (actions).
+    בלי תצוגה (בנייה בשרת) מדלגים.
+    """
+    import tkinter as tk
+    try:
+        root = tk.Tk()
+    except tk.TclError:
+        print("no display - the window check was skipped")
+        return 0
+    bad = 0
+    htk.fix_shortcuts(root, actions={8: "<<Paste>>"})
+    root.clipboard_clear()
+    root.clipboard_append("XY")
+    hebrew = {"keysym": "hebrew_he"}
+    for make in (tk.Entry, tk.Text):
+        widget = make(root)
+        widget.pack()
+        root.update()
+        widget.focus_force()
+        root.update()
+        for name, options, want in (
+                ("Hebrew key with Ctrl", dict(hebrew, state=CTRL), "XY"),              # התיקון הדביק
+                ("Hebrew key with Ctrl+Alt", dict(hebrew, state=CTRL | ALT_LINUX), "XY"),   # ולא שוב
+                ("Hebrew key alone", dict(hebrew, state=0), "XY"),                     # ולא בלי Ctrl
+                ("English Ctrl+v", {"keycode": 55, "state": CTRL}, "XYXY")):           # Tk עצמו, פעם אחת
+            widget.event_generate("<Key>", **options)
+            root.update()
+            got = widget.get() if make is tk.Entry else widget.get("1.0", "end-1c")
+            print(("ok    " if got == want else "FAIL  ") + f"{make.__name__}: {name} -> {got!r}")
+            bad += got != want
+    root.destroy()
+    return bad
+
+
 def main():
     bad = 0
     for name, keycode, keysym, state, want, table in CASES:
@@ -53,9 +91,8 @@ def main():
             print(f"FAIL  {name}: got {got!r}, expected {want!r}")
         else:
             print(f"ok    {name}: {got!r}")
-    # הפונקצייה הציבורית קיימת ואינה נופלת כשאין מה לעשות
-    assert callable(htk.fix_shortcuts)
-    print(f"\n{len(CASES) - bad} of {len(CASES)} passed")
+    bad += window_check()
+    print("\nall passed" if not bad else f"\n{bad} FAILED")
     return 1 if bad else 0
 
 
