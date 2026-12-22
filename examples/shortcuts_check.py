@@ -1,7 +1,7 @@
 """בדיקה ידנית של fix_shortcuts: האם העתקה / הדבקה / גזירה / בחירת הכל עובדות כשהמקלדת בעברית.
 
-להריץ בווינדוס (למשל ב-Thonny):   python examples/shortcuts_check.py
-הקובץ משתמש ב-tk_hebrew_fix שבתיקייה שמעליו, ולכן אפשר לבדוק גם בלי להתקין גרסה חדשה.
+להריץ בווינדוס (למשל ב-Thonny: לפתוח את הקובץ וללחוץ Run).
+הקובץ עובד גם עם גרסה מותקנת ישנה של tk_hebrew_fix: אין צורך להתקין כלום.
 
 מה לעשות בחלון:
   1. להקליד או להדביק טקסט בשדה ובחלון הטקסט.
@@ -15,11 +15,50 @@ import os
 import sys
 import tkinter as tk
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+# התיקייה שמעל הקובץ הזה (המאגר), כדי לבדוק את המודול שבמאגר ולא את המותקן.
+# ב-Thonny, כשמריצים את תוכן העורך ישירות, אין __file__ - ואז מחפשים מהתיקייה הנוכחית.
+_here = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else os.path.abspath(os.getcwd())
+for _folder in (os.path.join(_here, ".."), _here, os.getcwd()):
+    if os.path.exists(os.path.join(_folder, "tk_hebrew_fix.py")):
+        sys.path.insert(0, _folder)
+        break
 
 import tk_hebrew_fix as htk  # noqa: E402
 
 htk.install()
+
+# אם המודול שנטען הוא גרסה ישנה (בלי fix_shortcuts), מגדירים כאן את אותו קוד בדיוק,
+# כדי שאפשר יהיה לבדוק בלי להתקין כלום. בגרסה 0.8.0 ומעלה משתמשים בפונקצייה של המודול.
+if not hasattr(htk, "fix_shortcuts"):
+    htk._KEYCODES = {"Windows": {67: "<<Copy>>", 86: "<<Paste>>", 88: "<<Cut>>", 65: "<<SelectAll>>"},
+                     "Linux": {54: "<<Copy>>", 55: "<<Paste>>", 53: "<<Cut>>", 38: "<<SelectAll>>"}}
+
+    def _shortcut_event(keycode, keysym, state, table=None):
+        if not (state & 4) or (state & (8 | 0x20000)):
+            return None
+        if len(keysym) == 1 and keysym.isascii() and keysym.isalpha():
+            return None
+        if table is None:
+            table = htk._KEYCODES.get(htk.info()["platform"], {})
+        return table.get(keycode)
+
+    def fix_shortcuts(widget, actions=None):
+        if htk.info()["platform"] == "Darwin":
+            return widget
+        table = dict(htk._KEYCODES.get(htk.info()["platform"], {}), **(actions or {}))
+
+        def key(event):
+            name = htk._shortcut_event(event.keycode, event.keysym, event.state, table)
+            if not name or not isinstance(event.widget, (tk.Entry, tk.Text, tk.Spinbox)):
+                return None
+            event.widget.event_generate(name)
+            return "break"
+
+        widget.bind_all("<Key>", key, add="+")
+        return widget
+
+    htk._shortcut_event, htk.fix_shortcuts = _shortcut_event, fix_shortcuts
+    print("tk_hebrew_fix", htk.__version__, "- בלי fix_shortcuts; הבדיקה משתמשת בעותק מקומי של אותו קוד")
 
 root = tk.Tk()
 root.title(htk.prepare_title("בדיקת קיצורי מקלדת בעברית"))
