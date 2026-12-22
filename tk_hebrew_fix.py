@@ -83,7 +83,7 @@ _frozen_tk_library()
 
 import tkinter  # noqa: E402
 
-__version__ = "0.7.0"
+__version__ = "0.8.0"
 
 RLE, PDF, RLM, LRM = "‫", "‬", "‏", "‎"
 _CONTROLS = re.compile("[‎‏‪-‮⁦-⁩]")
@@ -660,6 +660,59 @@ def fix_entry(entry):
 def entry_get(entry):
     """הערך של שדה הקלדה, בלי תווי כיוון."""
     return clean(entry.get())
+
+
+# ---------------------------------------------------------------------------
+# קיצורי מקלדת כשהמקלדת בעברית - חדש ב-0.8.0
+# ---------------------------------------------------------------------------
+# Tk מזהה קיצור לפי האות שהמקש נתן, ולא לפי המקש עצמו. כשהמקלדת בעברית, Ctrl+V נותן "ה",
+# ולכן Tk לא מזהה הדבקה - בעוד שבוורד ובשאר התוכנות של ווינדוס זה עובד (שם הולכים לפי המקש).
+# כאן מתרגמים בחזרה: כשמקש מוחזק עם Ctrl ולא נתן אות אנגלית, בודקים איזה מקש פיזי זה
+# ומפעילים את הפעולה המתאימה של Tk עצמו (העתקה, הדבקה, גזירה, בחירת הכל).
+# ההדבקה עצמה נעשית בידי Tk, ולכן התוצאה זהה בדיוק למקלדת באנגלית.
+
+# מספרי המקשים הפיזיים. ווינדוס: קודי VK. לינוקס (X11): הקודים של מקלדת רגילה.
+_KEYCODES = {"Windows": {67: "<<Copy>>", 86: "<<Paste>>", 88: "<<Cut>>", 65: "<<SelectAll>>"},
+             "Linux": {54: "<<Copy>>", 55: "<<Paste>>", 53: "<<Cut>>", 38: "<<SelectAll>>"}}
+_CTRL, _ALT = 4, 8 | 0x20000
+
+
+def _shortcut_event(keycode, keysym, state, table=None):
+    """איזה אירוע של Tk מתאים ללחיצה הזו, או None כשאין להתערב (אין Ctrl, יש Alt,
+    Tk כבר מזהה את האות, או שזה לא אחד המקשים של העתקה / הדבקה / גזירה / בחירת הכל)."""
+    if not (state & _CTRL) or (state & _ALT):
+        return None
+    if len(keysym) == 1 and keysym.isascii() and keysym.isalpha():
+        return None                      # המקש נתן אות אנגלית: Tk מזהה את הקיצור לבד
+    if table is None:
+        table = _KEYCODES.get(_SYSTEM, {})
+    return table.get(keycode)
+
+
+def fix_shortcuts(widget, actions=None):
+    """‏העתקה (Ctrl+C), הדבקה (Ctrl+V), גזירה (Ctrl+X) ובחירת הכל (Ctrl+A) יעבדו גם כשהמקלדת בעברית.
+    widget: חלון ראשי (או כל widget) - הטיפול חל על כל החלונות של התוכנה.
+    actions: מילון נוסף {קוד המקש: שם האירוע}, להרחבה. פועלת בווינדוס ובלינוקס; במק לא עושה כלום.
+    נקראת פעם אחת, אחרי יצירת החלון. לא משנה שום דבר כשהמקלדת באנגלית."""
+    if _SYSTEM == "Darwin":
+        return widget
+    table = dict(_KEYCODES.get(_SYSTEM, {}), **(actions or {}))
+    if not table:
+        return widget
+
+    def key(event):
+        name = _shortcut_event(event.keycode, event.keysym, event.state, table)
+        if not name:
+            return None
+        target = event.widget
+        # ttk.Entry (וגם Combobox ו-Spinbox של ttk) יורשים מ-tkinter.Entry, ולכן נכללים כאן
+        if not isinstance(target, (tkinter.Entry, tkinter.Text, tkinter.Spinbox)):
+            return None                  # רק שדות הקלדה וחלונות טקסט
+        target.event_generate(name)
+        return "break"
+
+    widget.bind_all("<Key>", key, add="+")
+    return widget
 
 
 # ---------------------------------------------------------------------------

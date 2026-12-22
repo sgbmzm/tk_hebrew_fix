@@ -8,6 +8,7 @@ on:
       - "tk_hebrew_fix.py"
       - "tests/module_test.py"
       - "tests/compat_test.py"
+      - "tests/shortcuts_test.py"
       - "tests/hover_test.py"
       - "tests/long_line_test.py"
       - "tests/api_*.json"
@@ -34,6 +35,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Backward compatibility (nothing that worked before may break)
         run: python3 tests/compat_test.py
+      - name: Keyboard shortcuts with a Hebrew keyboard
+        run: python3 tests/shortcuts_test.py
       - name: Run
         run: |
           mkdir -p results/module
@@ -58,6 +61,8 @@ jobs:
           python-version: "3.13"
       - name: Backward compatibility (nothing that worked before may break)
         run: python tests/compat_test.py
+      - name: Keyboard shortcuts with a Hebrew keyboard
+        run: python tests/shortcuts_test.py
       - name: Run
         shell: bash
         run: |
