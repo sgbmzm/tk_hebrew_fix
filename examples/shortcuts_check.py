@@ -28,7 +28,8 @@ def heb(text):
 # ----- הקוד שנבדק (זהה למה שיש במודול, tk_hebrew_fix.fix_shortcuts) -----
 KEYCODES = {"Windows": {67: "<<Copy>>", 86: "<<Paste>>", 88: "<<Cut>>", 65: "<<SelectAll>>"},
             "Linux": {54: "<<Copy>>", 55: "<<Paste>>", 53: "<<Cut>>", 38: "<<SelectAll>>"}}
-CTRL, ALT = 4, 8 | 0x20000
+CTRL = 4
+ALT = 0x20000 if platform.system() == "Windows" else 8   # בווינדוס 8 הוא NumLock, לא Alt
 TABLE = KEYCODES.get(platform.system(), {})
 
 

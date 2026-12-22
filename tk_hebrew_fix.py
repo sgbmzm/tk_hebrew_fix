@@ -674,18 +674,21 @@ def entry_get(entry):
 # מספרי המקשים הפיזיים. ווינדוס: קודי VK. לינוקס (X11): הקודים של מקלדת רגילה.
 _KEYCODES = {"Windows": {67: "<<Copy>>", 86: "<<Paste>>", 88: "<<Cut>>", 65: "<<SelectAll>>"},
              "Linux": {54: "<<Copy>>", 55: "<<Paste>>", 53: "<<Cut>>", 38: "<<SelectAll>>"}}
-_CTRL, _ALT = 4, 8 | 0x20000
+_CTRL = 4
+# Alt: בלינוקס הסיבית 8, ובווינדוס 0x20000. בווינדוס הסיבית 8 היא NumLock - אסור להתייחס אליה כ-Alt,
+# אחרת הקיצורים לא יעבדו כש-NumLock דולק (tkWinPointer.c, TkWinGetModifierState).
+_ALT = {"Windows": 0x20000, "Linux": 8}
 
 
-def _shortcut_event(keycode, keysym, state, table=None):
+def _shortcut_event(keycode, keysym, state, table=None, system=_SYSTEM):
     """איזה אירוע של Tk מתאים ללחיצה הזו, או None כשאין להתערב (אין Ctrl, יש Alt,
     Tk כבר מזהה את האות, או שזה לא אחד המקשים של העתקה / הדבקה / גזירה / בחירת הכל)."""
-    if not (state & _CTRL) or (state & _ALT):
+    if not (state & _CTRL) or (state & _ALT.get(system, 8 | 0x20000)):
         return None
     if len(keysym) == 1 and keysym.isascii() and keysym.isalpha():
         return None                      # המקש נתן אות אנגלית: Tk מזהה את הקיצור לבד
     if table is None:
-        table = _KEYCODES.get(_SYSTEM, {})
+        table = _KEYCODES.get(system, {})
     return table.get(keycode)
 
 

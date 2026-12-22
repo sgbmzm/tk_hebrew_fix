@@ -25,6 +25,8 @@ jobs:
           fi
       - name: Backward compatibility - a version that breaks anything is never published
         run: python tests/compat_test.py
+      - name: Keyboard shortcuts (the decision only - no display here)
+        run: python tests/shortcuts_test.py
       - name: Build
         run: |
           pip install build
