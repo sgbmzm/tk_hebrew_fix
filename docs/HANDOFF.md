@@ -87,5 +87,5 @@
 ‏`tests/api_0.8.0.json` כבר נוצר ונמצא במאגר.
 
 ### ‏מה נשאר אחרי הפרסום
-1. ‏ב-`y-mt-dna-analyzer`: להוסיף `htk.fix_shortcuts(root)` מיד אחרי `root = tk.Tk()` שב-`main()` (לא ב-`hebrew_ui.install()`: הוא רץ לפני שיש חלון, והחלפת שפה יוצרת חלון חדש), להעלות את הדרישה ל-`tk-hebrew-fix>=0.8`, ולבנות.
+1. ‏**`y-mt-dna-analyzer`: בוצע (22/12/2026)** - `htk.fix_shortcuts(root)` מיד אחרי `root = tk.Tk()` ב-`main()`, והדרישה היא `tk-hebrew-fix>=0.8`.
 2. ‏אחר כך אותה שורה בשאר התוכנות של המשתמש, אחת אחת.
